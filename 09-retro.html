@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ретро-дизайн — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&display=swap');
+
+    :root {
+      --cream: #f4e1c1;
+      --terracotta: #e07a5f;
+      --navy: #3d405b;
+      --sage: #81b29a;
+      --sand: #f2cc8f;
+      --dark-cream: #e8d5af;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      background: var(--cream);
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(224,122,95,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(129,178,154,0.06) 0%, transparent 50%);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 20px,
+          rgba(61,64,91,0.02) 20px,
+          rgba(61,64,91,0.02) 21px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: var(--navy);
+      color: var(--cream);
+      position: relative;
+      z-index: 10;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--terracotta) 0px,
+          var(--terracotta) 10px,
+          var(--sand) 10px,
+          var(--sand) 20px,
+          var(--sage) 20px,
+          var(--sage) 30px
+        );
+    }
+
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--sand);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-link {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      border: 2px solid var(--sand);
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .profile-link:hover {
+      background: var(--sand);
+      color: var(--navy);
+    }
+
+    main {
+      padding: 3.5rem 2rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '✦';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: var(--terracotta);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      filter: sepia(0.15);
+    }
+
+    .hero-subtitle {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--terracotta);
+      margin-top: 0.5rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--navy);
+      opacity: 0.2;
+    }
+
+    .divider span {
+      font-size: 1.2rem;
+      color: var(--terracotta);
+    }
+
+    .description {
+      background: var(--sand);
+      color: var(--navy);
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      line-height: 1.9;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      border-radius: 12px;
+      position: relative;
+      filter: sepia(0.1);
+      box-shadow: 0 4px 20px rgba(61,64,91,0.08);
+    }
+
+    .description::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--terracotta);
+      opacity: 0.3;
+      position: absolute;
+      top: -10px;
+      left: 15px;
+      line-height: 1;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .showcase-item {
+      padding: 2rem;
+      background: rgba(244,225,193,0.5);
+      border: 1px solid rgba(61,64,91,0.1);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(61,64,91,0.06);
+    }
+
+    .showcase-label {
+      font-family: 'Pacifico', cursive;
+      font-size: 0.95rem;
+      color: var(--terracotta);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed rgba(224,122,95,0.3);
+    }
+
+    .retro-btn {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.8rem 2.5rem;
+      background: var(--terracotta);
+      color: var(--cream);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      box-shadow: 0 3px 10px rgba(224,122,95,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      filter: sepia(0.1);
+    }
+
+    .retro-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(224,122,95,0.35);
+    }
+
+    .retro-list {
+      list-style: none;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .retro-list li {
+      padding: 0.7rem 0 0.7rem 1.8rem;
+      border-bottom: 1px solid rgba(61,64,91,0.08);
+      position: relative;
+    }
+
+    .retro-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+      font-size: 0.8rem;
+      top: 0.85rem;
+    }
+
+    .retro-list li:last-child {
+      border-bottom: none;
+    }
+
+    .retro-input {
+      width: 100%;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--cream);
+      color: var(--navy);
+      border: 2px solid var(--sage);
+      border-radius: 50px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .retro-input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(224,122,95,0.15);
+    }
+
+    .retro-input::placeholder {
+      color: rgba(61,64,91,0.35);
+      font-style: italic;
+    }
+
+    .retro-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--cream);
+      border: 1px solid rgba(61,64,91,0.1);
+      box-shadow: 0 3px 15px rgba(61,64,91,0.08);
+    }
+
+    .retro-card-image {
+      height: 120px;
+      background: linear-gradient(135deg, var(--sage), var(--sand));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      color: var(--navy);
+      opacity: 0.6;
+    }
+
+    .retro-card-body {
+      padding: 1.5rem;
+    }
+
+    .retro-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+
+    .retro-card-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(61,64,91,0.75);
+    }
+
+    .retro-link {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.3s;
+      letter-spacing: 0.03em;
+    }
+
+    .retro-link:hover {
+      border-bottom-color: var(--terracotta);
+    }
+
+    .retro-link::after {
+      content: ' →';
+      transition: transform 0.3s;
+      display: inline-block;
+    }
+
+    .retro-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .retro-toggle {
+      width: 56px;
+      height: 30px;
+      border: 2px solid var(--sage);
+      background: var(--cream);
+      border-radius: 50px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .retro-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: var(--sage);
+      border-radius: 50%;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .retro-toggle.active {
+      background: rgba(224,122,95,0.15);
+      border-color: var(--terracotta);
+    }
+
+    .retro-toggle.active::after {
+      transform: translateX(26px);
+      background: var(--terracotta);
+    }
+
+    .toggle-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .ribbon {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--cream);
+      padding: 0.3rem 1.5rem 0.3rem 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .ribbon::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 0;
+      border-style: solid;
+      border-width: 14px 10px 14px 0;
+      border-color: transparent transparent transparent var(--terracotta);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.5rem;
+      }
+      main {
+        padding: 2.5rem 1rem 1rem;
+      }
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+      <div class="hero-subtitle">в ретро-стиле</div>
+    </section>
+
+    <div class="divider"><span>✦</span></div>
+
+    <section class="description">
+      <p>Ретро-дизайн воссоздаёт тёплую атмосферу прошлых десятилетий через приглушённые палитры, округлые формы и текстуры, напоминающие старую бумагу. Характерные черты — ленты-баннеры, серифные шрифты, диагональные полоски и мягкий фильтр сепии. Этот стиль идеально подходит для кафе, пекарен, винтажных магазинов, свадебных сайтов и любых проектов, стремящихся создать ощущение уюта и ностальгии.</p>
+    </section>
+
+    <div class="divider"><span>✦</span></div>
+
+    <section class="showcase">
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <div class="ribbon">Ретро</div>
+        <br><br>
+        <button class="retro-btn">Нажми меня</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="retro-list">
+          <li>Первый элемент списка</li>
+          <li>Второй элемент списка</li>
+          <li>Третий элемент списка</li>
+          <li>Четвёртый элемент списка</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input type="text" class="retro-input" placeholder="Введите текст...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="retro-card">
+          <div class="retro-card-image">✦</div>
+          <div class="retro-card-body">
+            <div class="retro-card-title">Винтажная карточка</div>
+            <p class="retro-card-text">Тёплые тона, мягкие формы и ностальгическое настроение — всё это в одной карточке ретро-стиля.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="retro-link">Перейти по ссылке</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div class="toggle-container">
+          <div class="retro-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">Вкл / Выкл</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

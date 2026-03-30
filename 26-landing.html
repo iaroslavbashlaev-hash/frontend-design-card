@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Одностраничный лендинг — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Manrope:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3a56d4;
+      --primary-light: rgba(67, 97, 238, 0.08);
+      --text: #1a1a2e;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --bg: #ffffff;
+      --bg-alt: #f7f8fc;
+      --bg-dark: #0f1029;
+      --border: rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Manrope', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Sticky Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .logo span { color: var(--primary); }
+
+    .profile-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .profile-link:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ── Sections ── */
+    .section {
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: #e0e4f0;
+    }
+    .section-dark .section-label { color: rgba(67, 97, 238, 0.8); }
+    .section-dark .section-title { color: #fff; }
+
+    .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+    .section-dark .section-subtitle { color: #a0a8c8; }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: clamp(4rem, 12vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2.25rem, 6vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      padding: 16px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(67, 97, 238, 0.3);
+    }
+    .cta-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(67, 97, 238, 0.4);
+    }
+
+    /* ── Features Grid ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all 0.25s ease;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ── Testimonials ── */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .testimonial p {
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      color: #c8cce6;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: #7a82a6;
+    }
+
+    /* ── FAQ ── */
+    .faq-list {
+      margin-top: 2.5rem;
+      max-width: 680px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    .faq-question {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-answer {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ── Description ── */
+    .description {
+      text-align: center;
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .description p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── UI Showcase ── */
+    .showcase {
+      padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .showcase-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Button */
+    .demo-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      padding: 16px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(67, 97, 238, 0.25);
+    }
+    .demo-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(67, 97, 238, 0.35);
+    }
+
+    /* List */
+    .demo-list {
+      list-style: none;
+      padding: 0;
+    }
+    .demo-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .demo-list li:last-child { border-bottom: none; }
+    .demo-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Input */
+    .demo-input {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 14px 18px;
+      border: 1.5px solid #dde0e9;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .demo-input::placeholder { color: #b0b5c4; }
+    .demo-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+    }
+
+    /* Card */
+    .demo-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .demo-card-img {
+      height: 120px;
+      background: linear-gradient(135deg, var(--primary-light) 0%, rgba(67,97,238,0.18) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .demo-card-body {
+      padding: 1.25rem;
+    }
+    .demo-card-body h4 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .demo-card-body p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Link */
+    .demo-link {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      padding-bottom: 2px;
+    }
+    .demo-link:hover {
+      border-bottom-color: var(--primary);
+    }
+    .demo-link::after {
+      content: ' →';
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .demo-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* Toggle */
+    .demo-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: #dde0e9;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .demo-toggle.active { background: var(--primary); }
+    .demo-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .demo-toggle.active::after {
+      transform: translateX(24px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">Fana<span>Tick</span>-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">✦ Одностраничный лендинг</div>
+    <h1>Hello World</h1>
+    <p>Современный лендинг с чёткой структурой, плавными переходами и акцентом на призыв к действию.</p>
+    <a href="#" class="cta-btn">Начать бесплатно</a>
+  </div>
+
+  <!-- Description -->
+  <div class="description">
+    <p>Одностраничный лендинг — это стиль, построенный вокруг одного действия: покупки, подписки или регистрации. Страница ведёт пользователя сверху вниз через hero-секцию, преимущества, отзывы и FAQ — к финальному CTA. Используется для продуктовых страниц, SaaS, мобильных приложений и маркетинговых кампаний.</p>
+  </div>
+
+  <!-- Features -->
+  <div class="section-alt">
+    <div class="section">
+      <div class="section-label">Возможности</div>
+      <div class="section-title">Всё, что нужно для роста</div>
+      <div class="section-subtitle">Инструменты, которые помогут вам достичь целей быстрее.</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Быстрая загрузка</h3>
+          <p>Оптимизированная производительность для мгновенного отклика и плавного взаимодействия.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Точная аналитика</h3>
+          <p>Детальные метрики и отчёты для принятия обоснованных решений.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Безопасность</h3>
+          <p>Шифрование данных и двухфакторная аутентификация по умолчанию.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section-dark">
+    <div class="section">
+      <div class="section-label">Отзывы</div>
+      <div class="section-title">Что говорят наши клиенты</div>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>«Это лучший инструмент, который мы внедрили за последний год. Команда стала работать вдвое эффективнее.»</p>
+          <div class="testimonial-author">Алексей Петров</div>
+          <div class="testimonial-role">CEO, TechStart</div>
+        </div>
+        <div class="testimonial">
+          <p>«Простой интерфейс, мощный функционал. Рекомендую всем, кто ценит своё время.»</p>
+          <div class="testimonial-author">Мария Соколова</div>
+          <div class="testimonial-role">Product Manager, DataFlow</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Часто задаваемые вопросы</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">Есть ли бесплатный период?</div>
+        <div class="faq-answer">Да, вы получаете 14 дней полного доступа ко всем функциям без ограничений.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Можно ли отменить подписку?</div>
+        <div class="faq-answer">Конечно. Отмена доступна в любой момент без штрафов и скрытых условий.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Поддерживаете ли вы интеграции?</div>
+        <div class="faq-answer">Да, мы интегрируемся с более чем 50 популярными сервисами и API.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI Showcase -->
+  <div class="section-alt">
+    <div class="showcase">
+      <div class="showcase-header">
+        <div class="section-label">UI-элементы</div>
+        <div class="section-title">Компоненты стиля</div>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-item">
+          <div class="showcase-label">Это кнопка</div>
+          <button class="demo-btn">Действие</button>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-label">Это список</div>
+          <ul class="demo-list">
+            <li>Быстрый старт за 5 минут</li>
+            <li>Гибкая настройка под задачи</li>
+            <li>Поддержка 24/7</li>
+            <li>Бесплатные обновления</li>
+          </ul>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-label">Это поле ввода</div>
+          <input class="demo-input" type="text" placeholder="Введите ваш email...">
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-label">Это карточка</div>
+          <div class="demo-card">
+            <div class="demo-card-img">PREVIEW</div>
+            <div class="demo-card-body">
+              <h4>Название проекта</h4>
+              <p>Краткое описание содержимого карточки для быстрого ознакомления.</p>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-label">Это ссылка</div>
+          <a href="#" class="demo-link">Узнать подробнее</a>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-label">Это переключатель</div>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div class="demo-toggle" onclick="this.classList.toggle('active')"></div>
+            <span style="font-size:0.9rem;color:var(--text-secondary);">Включить уведомления</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 FanaTick-Studio. Одностраничный лендинг-дизайн.</footer>
+
+</body>
+</html>

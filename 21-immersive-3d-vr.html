@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иммерсивный 3D/VR-дизайн</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&family=Orbitron:wght@400;700&display=swap');
+
+    :root {
+      --black: #000000;
+      --deep: #0d0d2b;
+      --mid: #1a1a4e;
+      --cyan: #00f5d4;
+      --pink: #f15bb5;
+      --text: #e0e0ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      perspective: 800px;
+    }
+
+    .starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .starfield::before,
+    .starfield::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    .starfield::before {
+      box-shadow:
+        80px 60px 0 0 rgba(255,255,255,0.8),
+        200px 120px 0 0 rgba(0,245,212,0.6),
+        350px 80px 0 0 rgba(255,255,255,0.5),
+        500px 200px 0 0 rgba(241,91,181,0.5),
+        650px 50px 0 0 rgba(255,255,255,0.7),
+        120px 300px 0 0 rgba(0,245,212,0.4),
+        800px 150px 0 0 rgba(255,255,255,0.6),
+        950px 280px 0 0 rgba(241,91,181,0.3),
+        1100px 100px 0 0 rgba(255,255,255,0.5),
+        1250px 250px 0 0 rgba(0,245,212,0.5),
+        300px 400px 0 0 rgba(255,255,255,0.4),
+        450px 350px 0 0 rgba(241,91,181,0.4),
+        700px 420px 0 0 rgba(255,255,255,0.6),
+        900px 380px 0 0 rgba(0,245,212,0.3),
+        1050px 450px 0 0 rgba(255,255,255,0.5),
+        150px 500px 0 0 rgba(255,255,255,0.3),
+        400px 550px 0 0 rgba(0,245,212,0.5),
+        600px 600px 0 0 rgba(241,91,181,0.4),
+        850px 520px 0 0 rgba(255,255,255,0.7),
+        1000px 580px 0 0 rgba(0,245,212,0.4),
+        250px 650px 0 0 rgba(255,255,255,0.5),
+        550px 700px 0 0 rgba(241,91,181,0.3),
+        750px 680px 0 0 rgba(255,255,255,0.4),
+        1100px 650px 0 0 rgba(0,245,212,0.6),
+        100px 750px 0 0 rgba(255,255,255,0.5),
+        1300px 400px 0 0 rgba(255,255,255,0.3),
+        1400px 200px 0 0 rgba(0,245,212,0.4),
+        50px 180px 0 0 rgba(241,91,181,0.5),
+        1350px 550px 0 0 rgba(255,255,255,0.6),
+        700px 30px 0 0 rgba(0,245,212,0.5);
+    }
+
+    .starfield::after {
+      box-shadow:
+        130px 90px 0 0 rgba(255,255,255,0.5),
+        280px 170px 0 0 rgba(241,91,181,0.4),
+        420px 130px 0 0 rgba(0,245,212,0.6),
+        570px 250px 0 0 rgba(255,255,255,0.4),
+        720px 100px 0 0 rgba(255,255,255,0.6),
+        170px 350px 0 0 rgba(241,91,181,0.3),
+        870px 200px 0 0 rgba(0,245,212,0.5),
+        1020px 330px 0 0 rgba(255,255,255,0.4),
+        370px 450px 0 0 rgba(0,245,212,0.4),
+        520px 500px 0 0 rgba(255,255,255,0.5),
+        770px 470px 0 0 rgba(241,91,181,0.5),
+        920px 430px 0 0 rgba(255,255,255,0.3),
+        1120px 500px 0 0 rgba(0,245,212,0.4),
+        220px 580px 0 0 rgba(255,255,255,0.6),
+        470px 630px 0 0 rgba(241,91,181,0.3),
+        670px 560px 0 0 rgba(0,245,212,0.5),
+        1200px 180px 0 0 rgba(255,255,255,0.4),
+        60px 420px 0 0 rgba(0,245,212,0.3),
+        1350px 300px 0 0 rgba(241,91,181,0.4),
+        980px 50px 0 0 rgba(255,255,255,0.5);
+      animation-delay: 2s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    .portal-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0,245,212,0.08) 0%, rgba(241,91,181,0.04) 40%, transparent 70%);
+      animation: portalPulse 6s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes portalPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+
+    .orbit-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(0,245,212,0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotateX(70deg);
+      animation: orbitSpin 20s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orbit-ring:nth-child(2) {
+      width: 650px;
+      height: 650px;
+      border-color: rgba(241,91,181,0.08);
+      animation-duration: 30s;
+      animation-direction: reverse;
+    }
+
+    .orbit-ring:nth-child(3) {
+      width: 350px;
+      height: 350px;
+      border-color: rgba(0,245,212,0.06);
+      animation-duration: 15s;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg); }
+      to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); }
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: linear-gradient(180deg, rgba(13,13,43,0.9) 0%, transparent 100%);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,245,212,0.15);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-link {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid rgba(0,245,212,0.3);
+      border-radius: 30px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,245,212,0.1), rgba(241,91,181,0.1));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .profile-link:hover::before { opacity: 1; }
+    .profile-link:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,245,212,0.2);
+    }
+
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      transform-style: preserve-3d;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan) 0%, #ffffff 50%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.08em;
+      animation: floatTitle 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(0,245,212,0.3));
+    }
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateZ(0) translateY(0); }
+      50% { transform: translateZ(50px) translateY(-10px); }
+    }
+
+    .floating-object {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border: 2px solid rgba(0,245,212,0.2);
+      animation: floatObj 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .floating-object.obj1 {
+      top: 20%;
+      left: 10%;
+      border-radius: 50%;
+      border-color: rgba(241,91,181,0.2);
+      animation-delay: -2s;
+    }
+
+    .floating-object.obj2 {
+      top: 30%;
+      right: 15%;
+      transform: rotate(45deg);
+      animation-delay: -4s;
+    }
+
+    .floating-object.obj3 {
+      bottom: 25%;
+      left: 20%;
+      border-radius: 12px;
+      border-color: rgba(0,245,212,0.15);
+      width: 40px;
+      height: 40px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatObj {
+      0%, 100% { transform: translateY(0) rotate3d(1, 1, 0, 0deg); opacity: 0.4; }
+      50% { transform: translateY(-30px) rotate3d(1, 1, 0, 180deg); opacity: 0.8; }
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      padding: 2rem 3rem;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(224,224,255,0.7);
+      font-weight: 300;
+      background: linear-gradient(135deg, rgba(13,13,43,0.5), rgba(26,26,78,0.3));
+      border: 1px solid rgba(0,245,212,0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .showcase {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .showcase-item {
+      background: linear-gradient(145deg, rgba(13,13,43,0.7), rgba(26,26,78,0.4));
+      border: 1px solid rgba(0,245,212,0.12);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.5s ease;
+      transform-style: preserve-3d;
+    }
+
+    .showcase-item:hover {
+      transform: translateZ(20px) scale(1.02);
+      border-color: rgba(0,245,212,0.3);
+      box-shadow: 0 0 40px rgba(0,245,212,0.1), inset 0 0 40px rgba(0,245,212,0.02);
+    }
+
+    .item-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .item-label::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .vr-btn {
+      display: inline-block;
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--black);
+      background: linear-gradient(135deg, var(--cyan), #00d4aa);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .vr-btn::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      z-index: -1;
+      filter: blur(15px);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .vr-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,245,212,0.3); }
+    .vr-btn:hover::after { opacity: 1; }
+
+    .vr-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .vr-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(0,245,212,0.08);
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .vr-list li:last-child { border-bottom: none; }
+
+    .vr-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 8px var(--pink);
+      flex-shrink: 0;
+    }
+
+    .vr-list li:hover { color: var(--cyan); }
+
+    .vr-input {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(0,245,212,0.2);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      outline: none;
+      transition: all 0.4s;
+    }
+
+    .vr-input::placeholder { color: rgba(224,224,255,0.3); }
+    .vr-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,245,212,0.15), inset 0 0 20px rgba(0,245,212,0.03);
+    }
+
+    .vr-card {
+      background: linear-gradient(145deg, rgba(0,0,0,0.5), rgba(13,13,43,0.5));
+      border: 1px solid rgba(241,91,181,0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vr-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+    }
+
+    .vr-card h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      margin-bottom: 0.6rem;
+    }
+
+    .vr-card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(224,224,255,0.6);
+      font-weight: 300;
+    }
+
+    .vr-link {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: 400;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .vr-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      transition: width 0.4s ease;
+      box-shadow: 0 0 8px var(--pink);
+    }
+
+    .vr-link:hover { color: var(--cyan); }
+    .vr-link:hover::after { width: 100%; }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-track {
+      width: 56px;
+      height: 28px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(0,245,212,0.2);
+      border-radius: 30px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: all 0.4s;
+      box-shadow: 0 0 10px rgba(0,245,212,0.3);
+    }
+
+    .toggle-track.active {
+      background: linear-gradient(135deg, rgba(0,245,212,0.3), rgba(241,91,181,0.3));
+      border-color: var(--cyan);
+    }
+
+    .toggle-track.active::after {
+      left: 31px;
+      background: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan);
+    }
+
+    .toggle-label {
+      font-size: 0.85rem;
+      color: rgba(224,224,255,0.6);
+      font-weight: 300;
+    }
+
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; }
+      header { padding: 1.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <div class="starfield"></div>
+  <div class="portal-bg"></div>
+  <div class="orbit-ring"></div>
+  <div class="orbit-ring"></div>
+  <div class="orbit-ring"></div>
+
+  <div class="content-wrapper">
+    <header>
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+      <a href="#" class="profile-link">Профиль</a>
+    </header>
+
+    <section class="hero">
+      <div class="floating-object obj1"></div>
+      <div class="floating-object obj2"></div>
+      <div class="floating-object obj3"></div>
+      <h1>Hello World</h1>
+    </section>
+
+    <div class="description">
+      <p>Иммерсивный 3D/VR-дизайн погружает пользователя в глубокое цифровое пространство с помощью перспективы, 3D-трансформаций и анимаций парящих объектов. Этот стиль широко используется в промо-сайтах VR-продуктов, игровых лендингах и интерактивных веб-экспериментах. Космические фоны, неоновые акценты и эффекты глубины создают ощущение путешествия сквозь цифровую вселенную.</p>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label">Это кнопка</div>
+        <button class="vr-btn">Запустить</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это список</div>
+        <ul class="vr-list">
+          <li>Виртуальная реальность</li>
+          <li>Дополненная реальность</li>
+          <li>Смешанная реальность</li>
+          <li>Метавселенная</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это поле ввода</div>
+        <input type="text" class="vr-input" placeholder="Введите координаты...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это карточка</div>
+        <div class="vr-card">
+          <h4>Космическая станция</h4>
+          <p>Исследуйте безграничные пространства цифровой вселенной. Каждая точка света — новый мир, ждущий своего открывателя.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это ссылка</div>
+        <a href="#" class="vr-link">Перейти в другое измерение →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это переключатель</div>
+        <div class="toggle-wrapper">
+          <div class="toggle-track active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">Режим погружения</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Брутализм — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --red: #ff0000;
+      --yellow: #ffff00;
+      --blue: #0000ff;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', 'Space Mono', monospace;
+      background: var(--white);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 4px solid var(--black);
+      background: var(--yellow);
+    }
+
+    .logo {
+      font-family: 'Arial Black', 'Space Mono', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .profile-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border: 3px solid var(--black);
+      padding: 0.5rem 1.5rem;
+      background: var(--white);
+      box-shadow: 4px 4px 0 var(--black);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .profile-link:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem;
+      border: 4px solid var(--black);
+      margin-bottom: 3rem;
+      background: var(--white);
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: -8px;
+      bottom: -8px;
+      background: var(--black);
+      z-index: -1;
+    }
+
+    .hero h1 {
+      font-family: 'Arial Black', sans-serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 0.95;
+      color: var(--black);
+    }
+
+    .description {
+      border: 3px solid var(--black);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      line-height: 1.7;
+      box-shadow: 6px 6px 0 var(--black);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .showcase-item {
+      border: 3px solid var(--black);
+      padding: 2rem;
+      background: var(--white);
+      position: relative;
+    }
+
+    .showcase-item::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: -6px;
+      bottom: -6px;
+      border: 3px solid var(--black);
+      z-index: -1;
+      background: var(--yellow);
+    }
+
+    .showcase-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--black);
+      color: var(--red);
+    }
+
+    .brutal-btn {
+      display: inline-block;
+      font-family: 'Arial Black', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 1rem 2.5rem;
+      background: var(--red);
+      color: var(--white);
+      border: 3px solid var(--black);
+      box-shadow: 5px 5px 0 var(--black);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .brutal-btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .brutal-list {
+      list-style: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .brutal-list li {
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--black);
+      margin-bottom: -2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--white);
+      transition: background 0.15s;
+    }
+
+    .brutal-list li:nth-child(odd) {
+      background: var(--yellow);
+    }
+
+    .brutal-list li:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .brutal-input {
+      width: 100%;
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem;
+      border: 3px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 4px 4px 0 var(--black);
+    }
+
+    .brutal-input:focus {
+      box-shadow: 4px 4px 0 var(--red);
+      border-color: var(--red);
+    }
+
+    .brutal-input::placeholder {
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    .brutal-card {
+      border: 3px solid var(--black);
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 var(--black);
+    }
+
+    .brutal-card-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 3px solid var(--black);
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Arial Black', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .brutal-card-body {
+      padding: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .brutal-link {
+      font-family: 'Arial Black', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 4px solid var(--blue);
+      padding-bottom: 2px;
+      letter-spacing: 0.05em;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .brutal-link:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brutal-toggle {
+      width: 70px;
+      height: 36px;
+      border: 3px solid var(--black);
+      background: var(--white);
+      position: relative;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+
+    .brutal-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      background: var(--black);
+      transition: transform 0.2s;
+    }
+
+    .brutal-toggle.active {
+      background: var(--red);
+    }
+
+    .brutal-toggle.active::after {
+      transform: translateX(34px);
+      background: var(--white);
+    }
+
+    .toggle-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+      main {
+        padding: 1rem;
+      }
+      .hero {
+        padding: 2rem 1rem;
+      }
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Брутализм в веб-дизайне — это нарочито грубый, «сырой» стиль, вдохновлённый архитектурным брутализмом. Характерные черты: жёсткие границы, огромная типографика, монопространственные шрифты и отсутствие декоративной «полировки». Этот стиль популярен среди креативных агентств, портфолио дизайнеров и экспериментальных проектов, которые хотят выделиться среди «гладких» сайтов.</p>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-item">
+        <div class="showcase-label">// Это кнопка</div>
+        <button class="brutal-btn">Нажми меня</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">// Это список</div>
+        <ul class="brutal-list">
+          <li>→ Первый элемент</li>
+          <li>→ Второй элемент</li>
+          <li>→ Третий элемент</li>
+          <li>→ Четвёртый элемент</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">// Это поле ввода</div>
+        <input type="text" class="brutal-input" placeholder="Введите текст...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">// Это карточка</div>
+        <div class="brutal-card">
+          <div class="brutal-card-header">Заголовок карточки</div>
+          <div class="brutal-card-body">
+            Это содержимое карточки в брутальном стиле. Жёсткие линии, контрастные цвета, никакой мягкости.
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">// Это ссылка</div>
+        <a href="#" class="brutal-link">Перейти по ссылке →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">// Это переключатель</div>
+        <div class="toggle-container">
+          <div class="brutal-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">Вкл / Выкл</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

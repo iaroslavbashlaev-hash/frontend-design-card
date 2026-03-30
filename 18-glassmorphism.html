@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стекломорфизм (Glassmorphism)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@300;400;600&display=swap');
+
+    :root {
+      --glass-bg: rgba(255,255,255,0.15);
+      --glass-border: rgba(255,255,255,0.2);
+      --glass-hover: rgba(255,255,255,0.22);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255,255,255,0.75);
+      --blur: blur(16px) saturate(180%);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    .bg-shape:nth-child(1) {
+      width: 400px;
+      height: 400px;
+      background: rgba(255,107,107,0.35);
+      top: -100px;
+      right: -80px;
+      animation: floatShape 12s ease-in-out infinite;
+    }
+
+    .bg-shape:nth-child(2) {
+      width: 300px;
+      height: 300px;
+      background: rgba(78,205,196,0.3);
+      bottom: -50px;
+      left: -60px;
+      animation: floatShape 15s ease-in-out 2s infinite;
+    }
+
+    .bg-shape:nth-child(3) {
+      width: 250px;
+      height: 250px;
+      background: rgba(255,234,167,0.25);
+      top: 40%;
+      left: 50%;
+      animation: floatShape 10s ease-in-out 4s infinite;
+    }
+
+    .bg-shape:nth-child(4) {
+      width: 200px;
+      height: 200px;
+      background: rgba(162,155,254,0.3);
+      top: 20%;
+      right: 20%;
+      animation: floatShape 13s ease-in-out 1s infinite;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 15px) scale(0.95); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .profile-link {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .profile-link:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .description {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .description p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .showcase-item {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.35s ease;
+    }
+
+    .showcase-item:hover {
+      background: var(--glass-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .showcase-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1rem;
+    }
+
+    .glass-button {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .glass-button:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .glass-list {
+      list-style: none;
+    }
+
+    .glass-list li {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .glass-list li::before {
+      content: '◆';
+      display: inline-block;
+      margin-right: 0.6rem;
+      font-size: 0.5rem;
+      vertical-align: middle;
+      opacity: 0.5;
+    }
+
+    .glass-list li:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    .glass-list li + li {
+      margin-top: 0.15rem;
+    }
+
+    .glass-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #fff;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+
+    .glass-input:focus {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.4);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .glass-card-img {
+      height: 80px;
+      background: linear-gradient(135deg, rgba(255,107,107,0.3), rgba(78,205,196,0.3));
+    }
+
+    .glass-card-body {
+      padding: 1rem;
+    }
+
+    .glass-card-body h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .glass-card-body p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+
+    .glass-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 400;
+      position: relative;
+      padding-bottom: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.6);
+      transition: width 0.3s ease;
+    }
+
+    .glass-link:hover {
+      text-shadow: 0 0 12px rgba(255,255,255,0.4);
+    }
+
+    .glass-link:hover::after {
+      width: 100%;
+    }
+
+    .glass-toggle {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .glass-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .glass-toggle.active {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .glass-toggle.active::after {
+      left: 26px;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 1rem 1.5rem; }
+      main { padding: 2rem 1.25rem; }
+      .hero h1 { font-size: 2.25rem; }
+      .showcase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <div class="bg-shapes">
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+    <div class="bg-shape"></div>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Стекломорфизм (Glassmorphism) — это стиль интерфейса, имитирующий матовое стекло с помощью размытия фона, полупрозрачных заливок и тонких белых границ. Яркий градиентный фон просвечивает сквозь «стеклянные» панели, создавая ощущение глубины и воздушности. Этот стиль популярен в дизайне macOS, iOS и современных веб-приложений.</p>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="glass-button">Нажми меня</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="glass-list">
+          <li>Прозрачность</li>
+          <li>Размытие фона</li>
+          <li>Тонкие границы</li>
+          <li>Градиенты</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input type="text" class="glass-input" placeholder="Введите текст...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="glass-card">
+          <div class="glass-card-img"></div>
+          <div class="glass-card-body">
+            <h4>Стеклянная панель</h4>
+            <p>Размытый фон и полупрозрачная заливка создают эффект матового стекла.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="glass-link">Узнать больше →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div class="glass-toggle active" onclick="this.classList.toggle('active')"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

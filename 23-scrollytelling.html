@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Скроллителлинг</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700;900&display=swap');
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --accent: #e63946;
+      --accent2: #457b9d;
+      --gray: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      z-index: 100;
+      mix-blend-mode: difference;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .profile-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 0;
+      transition: all 0.4s;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .profile-link:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-inner {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+
+    .section-inner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section--hero {
+      background: var(--black);
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .section--hero .section-inner {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      color: var(--gray);
+      margin-top: 2rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: scrollHint 2s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gray), transparent);
+    }
+
+    @keyframes scrollHint {
+      0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.5; transform: translateX(-50%) translateY(10px); }
+    }
+
+    .section--story {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .story-content {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .story-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.15;
+      margin-bottom: -2rem;
+    }
+
+    .story-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .story-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .section--parallax {
+      background: var(--black);
+    }
+
+    .parallax-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .parallax-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      opacity: 0.1;
+    }
+
+    .parallax-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 5rem);
+      font-weight: 900;
+      text-align: center;
+      padding: 2rem;
+      line-height: 1.15;
+      position: relative;
+    }
+
+    .parallax-text .accent { color: var(--accent); }
+
+    .section--description {
+      background: var(--black);
+      padding: 2rem;
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .description p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--gray);
+      font-weight: 300;
+    }
+
+    .description-border {
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+      margin: 0 auto 2rem;
+    }
+
+    .section--showcase {
+      background: var(--white);
+      color: var(--black);
+      scroll-snap-align: start;
+      min-height: auto;
+      padding: 6rem 2rem;
+    }
+
+    .showcase-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .showcase {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      padding: 2rem;
+      border: 1px solid #e0e0e0;
+      transition: all 0.4s;
+    }
+
+    .showcase-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    .item-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+
+    .scroll-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--white);
+      background: var(--black);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+      transform-origin: left;
+    }
+
+    .scroll-btn:hover { background: #222; }
+    .scroll-btn:hover::after { transform: scaleX(1); }
+
+    .scroll-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .scroll-list li {
+      padding: 0.8rem 0;
+      font-size: 1rem;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #444;
+      transition: color 0.3s;
+    }
+
+    .scroll-list li:last-child { border-bottom: none; }
+
+    .scroll-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .scroll-list li:hover { color: var(--black); }
+
+    .scroll-input {
+      width: 100%;
+      padding: 0.9rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #ccc;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .scroll-input::placeholder { color: #bbb; }
+    .scroll-input:focus { border-bottom-color: var(--accent); }
+
+    .scroll-card {
+      background: #f8f8f8;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .scroll-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .scroll-card h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .scroll-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    .scroll-link {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+      transition: all 0.3s;
+    }
+
+    .scroll-link:hover {
+      color: var(--accent);
+    }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-track {
+      width: 48px;
+      height: 24px;
+      background: #ddd;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      transition: all 0.3s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .toggle-track.active { background: var(--accent); }
+    .toggle-track.active::after { left: 27px; }
+
+    .toggle-label {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; }
+      header { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <section class="section section--hero">
+    <div class="section-inner">
+      <h1 class="hero-title">Hello World</h1>
+      <p class="hero-subtitle">Прокрутите вниз, чтобы продолжить</p>
+    </div>
+    <div class="scroll-hint">
+      <span>Скролл</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <section class="section section--story">
+    <div class="section-inner">
+      <div class="story-content">
+        <div class="story-number">01</div>
+        <h2 class="story-heading">История начинается с первого прокрута</h2>
+        <p class="story-text">Скроллителлинг превращает простой скролл в кинематографический опыт. Каждое движение колеса мыши — новая глава вашей истории.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--parallax">
+    <div class="section-inner">
+      <div class="parallax-wrapper">
+        <div class="parallax-bg"></div>
+        <div class="parallax-text">
+          Каждая секция —<br>это <span class="accent">новый мир</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--story" style="background: var(--black); color: var(--white);">
+    <div class="section-inner">
+      <div class="story-content">
+        <div class="story-number" style="color: var(--accent2);">02</div>
+        <h2 class="story-heading" style="color: var(--white);">Контент раскрывается постепенно</h2>
+        <p class="story-text" style="color: var(--gray);">Элементы появляются плавно при прокрутке, создавая ритм и динамику повествования. Пользователь сам управляет темпом истории.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--description">
+    <div class="section-inner">
+      <div class="description">
+        <div class="description-border"></div>
+        <p>Скроллителлинг — это метод веб-повествования, при котором контент раскрывается по мере прокрутки страницы, создавая кинематографичный опыт. Используется в лонгридах, интерактивных отчётах, портфолио и мультимедийных историях. Sticky-позиционирование, параллакс-слои и анимации, привязанные к позиции скролла, превращают каждую страницу в путешествие.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section--showcase">
+    <div class="showcase-title">Элементы интерфейса</div>
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label">Это кнопка</div>
+        <button class="scroll-btn">Продолжить</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это список</div>
+        <ul class="scroll-list">
+          <li>Параллакс-эффекты</li>
+          <li>Sticky-секции</li>
+          <li>Scroll-snap навигация</li>
+          <li>Анимации при скролле</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это поле ввода</div>
+        <input type="text" class="scroll-input" placeholder="Ваш email...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это карточка</div>
+        <div class="scroll-card">
+          <h4>Глава третья</h4>
+          <p>Повествование продолжается. Каждый свиток — это шаг вперёд, каждая анимация — новый поворот сюжета.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это ссылка</div>
+        <a href="#" class="scroll-link">Читать продолжение</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это переключатель</div>
+        <div class="toggle-wrapper">
+          <div class="toggle-track active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">Автопрокрутка</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.section-inner').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

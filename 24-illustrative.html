@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иллюстративный дизайн</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&family=Nunito:wght@400;600&family=Quicksand:wght@400;600&display=swap');
+
+    :root {
+      --yellow: #ffeaa7;
+      --gray-blue: #dfe6e9;
+      --peach: #fab1a0;
+      --cyan: #81ecec;
+      --purple: #a29bfe;
+      --bg: #fefcf7;
+      --text: #2d3436;
+      --text-light: #636e72;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .svg-deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .svg-deco--top-right {
+      top: -50px;
+      right: -80px;
+      width: 350px;
+      height: 350px;
+      opacity: 0.25;
+    }
+
+    .svg-deco--bottom-left {
+      bottom: -60px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      opacity: 0.2;
+    }
+
+    .svg-deco--mid {
+      top: 50%;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      opacity: 0.15;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(254,252,247,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--yellow);
+    }
+
+    .logo {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text);
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--peach);
+      border-radius: 3px;
+      opacity: 0.5;
+    }
+
+    .profile-link {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.5rem 1.5rem;
+      background: var(--cyan);
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .profile-link:hover {
+      background: var(--purple);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(162,155,254,0.3);
+    }
+
+    .hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      position: relative;
+    }
+
+    .hero h1 .highlight {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: -5px;
+      right: -5px;
+      height: 35%;
+      background: var(--yellow);
+      border-radius: 8px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .hero-wave {
+      width: 100%;
+      margin-top: -2rem;
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      padding: 2.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+      border: 2px dashed var(--peach);
+      position: relative;
+    }
+
+    .description::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 30px;
+      width: 30px;
+      height: 30px;
+      background: var(--cyan);
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    .description::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 40px;
+      width: 20px;
+      height: 20px;
+      background: var(--purple);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .showcase {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+      border-color: var(--yellow);
+    }
+
+    .showcase-item:nth-child(2):hover { border-color: var(--peach); }
+    .showcase-item:nth-child(3):hover { border-color: var(--cyan); }
+    .showcase-item:nth-child(4):hover { border-color: var(--purple); }
+    .showcase-item:nth-child(5):hover { border-color: var(--peach); }
+    .showcase-item:nth-child(6):hover { border-color: var(--cyan); }
+
+    .item-label {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .item-label .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--peach);
+    }
+
+    .showcase-item:nth-child(2) .dot { background: var(--cyan); }
+    .showcase-item:nth-child(3) .dot { background: var(--purple); }
+    .showcase-item:nth-child(4) .dot { background: var(--yellow); }
+    .showcase-item:nth-child(5) .dot { background: var(--peach); }
+    .showcase-item:nth-child(6) .dot { background: var(--cyan); }
+
+    .illust-btn {
+      display: inline-block;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--yellow);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(255,234,167,0.4);
+    }
+
+    .illust-btn:hover {
+      background: var(--peach);
+      color: #fff;
+      transform: translateY(-2px) rotate(-1deg);
+      box-shadow: 0 8px 25px rgba(250,177,160,0.4);
+    }
+
+    .illust-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .illust-list li {
+      padding: 0.7rem 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--text-light);
+      border-bottom: 1px dashed #eee;
+      transition: color 0.3s;
+    }
+
+    .illust-list li:last-child { border-bottom: none; }
+
+    .illust-list li .bullet {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .illust-list li:nth-child(1) .bullet { background: var(--peach); }
+    .illust-list li:nth-child(2) .bullet { background: var(--cyan); }
+    .illust-list li:nth-child(3) .bullet { background: var(--purple); }
+    .illust-list li:nth-child(4) .bullet { background: var(--yellow); }
+    .illust-list li:hover { color: var(--text); }
+
+    .illust-input {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      background: var(--gray-blue);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .illust-input::placeholder { color: #aaa; }
+    .illust-input:focus {
+      border-color: var(--purple);
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(162,155,254,0.15);
+    }
+
+    .illust-card {
+      background: linear-gradient(135deg, rgba(255,234,167,0.3), rgba(129,236,236,0.2));
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 2px dashed var(--gray-blue);
+      position: relative;
+    }
+
+    .illust-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      right: 15px;
+      width: 16px;
+      height: 16px;
+      background: var(--peach);
+      border-radius: 50%;
+    }
+
+    .illust-card h4 {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .illust-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    .illust-link {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .illust-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 3px;
+      opacity: 0.4;
+      transition: opacity 0.3s;
+    }
+
+    .illust-link:hover { color: var(--purple); }
+    .illust-link:hover::after { opacity: 0.7; background: var(--purple); }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-track {
+      width: 52px;
+      height: 28px;
+      background: var(--gray-blue);
+      border-radius: 50px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: all 0.3s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .toggle-track.active { background: var(--purple); }
+    .toggle-track.active::after {
+      left: 28px;
+      box-shadow: 0 2px 8px rgba(162,155,254,0.3);
+    }
+
+    .toggle-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; }
+      header { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <svg class="svg-deco svg-deco--top-right" viewBox="0 0 300 300" fill="none">
+    <circle cx="150" cy="150" r="130" fill="#fab1a0" opacity="0.3"/>
+    <circle cx="200" cy="100" r="80" fill="#81ecec" opacity="0.25"/>
+    <circle cx="100" cy="200" r="60" fill="#a29bfe" opacity="0.2"/>
+    <ellipse cx="180" cy="220" rx="50" ry="40" fill="#ffeaa7" opacity="0.35"/>
+  </svg>
+
+  <svg class="svg-deco svg-deco--bottom-left" viewBox="0 0 400 400" fill="none">
+    <path d="M50 200 C50 80, 200 0, 300 100 C400 200, 350 350, 200 350 C80 350, 50 300, 50 200Z" fill="#81ecec" opacity="0.2"/>
+    <circle cx="300" cy="300" r="70" fill="#ffeaa7" opacity="0.25"/>
+    <circle cx="100" cy="100" r="40" fill="#a29bfe" opacity="0.15"/>
+  </svg>
+
+  <svg class="svg-deco svg-deco--mid" viewBox="0 0 200 200" fill="none">
+    <path d="M30 100 C30 40, 80 10, 120 50 C160 90, 180 130, 140 170 C100 200, 30 160, 30 100Z" fill="#fab1a0" opacity="0.2"/>
+  </svg>
+
+  <div class="content-wrapper">
+    <header>
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+      <a href="#" class="profile-link">Профиль</a>
+    </header>
+
+    <section class="hero">
+      <h1><span class="highlight">Hello World</span></h1>
+      <svg class="hero-wave" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" style="height: 80px;">
+        <path d="M0 60 C240 120, 480 0, 720 60 C960 120, 1200 0, 1440 60 L1440 120 L0 120Z" fill="var(--yellow)" opacity="0.3"/>
+        <path d="M0 80 C300 30, 600 110, 900 60 C1100 20, 1300 90, 1440 70 L1440 120 L0 120Z" fill="var(--cyan)" opacity="0.15"/>
+      </svg>
+    </section>
+
+    <div class="description">
+      <p>Иллюстративный дизайн делает ставку на мягкие пастельные цвета, органические формы и рукотворную эстетику. Он широко применяется на детских сайтах, образовательных платформах, лендингах творческих студий и продуктах для здоровья. Волнистые линии, blob-формы и круглые элементы создают дружелюбную и тёплую атмосферу.</p>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это кнопка</div>
+        <button class="illust-btn">Начать</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это список</div>
+        <ul class="illust-list">
+          <li><span class="bullet"></span> Мягкие пастельные тона</li>
+          <li><span class="bullet"></span> Органические формы</li>
+          <li><span class="bullet"></span> Рукотворные текстуры</li>
+          <li><span class="bullet"></span> Плавные линии</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это поле ввода</div>
+        <input type="text" class="illust-input" placeholder="Напишите что-нибудь...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это карточка</div>
+        <div class="illust-card">
+          <h4>Творческий уголок</h4>
+          <p>Здесь живут идеи, которые рождаются из цвета и формы. Каждый штрих добавляет тепла и уюта в цифровое пространство.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это ссылка</div>
+        <a href="#" class="illust-link">Посмотреть галерею</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label"><span class="dot"></span> Это переключатель</div>
+        <div class="toggle-wrapper">
+          <div class="toggle-track active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">Весёлый режим</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

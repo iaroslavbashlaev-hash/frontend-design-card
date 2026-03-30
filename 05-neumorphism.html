@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Неоморфизм — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+    :root {
+      --bg: #e0e5ec;
+      --shadow-dark: #a3b1c6;
+      --shadow-light: #ffffff;
+      --text: #4a5568;
+      --text-muted: #718096;
+      --accent: #6366f1;
+      --accent-soft: #818cf8;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: 920px;
+      margin: 2rem auto 0;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border-radius: 20px;
+      box-shadow:
+        8px 8px 16px var(--shadow-dark),
+        -8px -8px 16px var(--shadow-light);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--text);
+    }
+
+    .profile-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light);
+      transition: box-shadow 0.3s;
+    }
+
+    .profile-link:hover {
+      box-shadow:
+        2px 2px 4px var(--shadow-dark),
+        -2px -2px 4px var(--shadow-light);
+    }
+
+    .profile-link:active {
+      box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    .hero {
+      padding: 5rem 2rem;
+      text-align: center;
+      border-radius: 24px;
+      background: var(--bg);
+      box-shadow:
+        12px 12px 24px var(--shadow-dark),
+        -12px -12px 24px var(--shadow-light);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .description {
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow:
+        8px 8px 16px var(--shadow-dark),
+        -8px -8px 16px var(--shadow-light);
+      margin-bottom: 2.5rem;
+    }
+
+    .description p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow:
+        8px 8px 16px var(--shadow-dark),
+        -8px -8px 16px var(--shadow-light);
+    }
+
+    .showcase-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-neumo {
+      display: inline-block;
+      padding: 0.875rem 2.5rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow:
+        6px 6px 12px var(--shadow-dark),
+        -6px -6px 12px var(--shadow-light);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .btn-neumo:hover {
+      box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-pneumo-accent {
+      display: inline-block;
+      padding: 0.875rem 2.5rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow:
+        6px 6px 12px var(--shadow-dark),
+        -6px -6px 12px var(--shadow-light);
+      transition: box-shadow 0.25s, transform 0.25s;
+      margin-left: 1rem;
+    }
+
+    .btn-pneumo-accent:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light),
+        0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-neumo:active,
+    .btn-pneumo-pressed {
+      box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+      transform: translateY(0);
+    }
+
+    .list-pneumo {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+    }
+
+    .list-pneumo li {
+      padding: 1rem 1.25rem;
+      font-size: 0.9375rem;
+      margin-bottom: 0.75rem;
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light);
+    }
+
+    .list-pneumo li::before {
+      content: '●';
+      margin-right: 0.75rem;
+      color: var(--accent-soft);
+      font-size: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .input-pneumo {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.875rem 1.25rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      border: none;
+      border-radius: 14px;
+      outline: none;
+      box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+      transition: box-shadow 0.3s;
+    }
+
+    .input-pneumo::placeholder {
+      color: #a0aec0;
+    }
+
+    .input-pneumo:focus {
+      box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light),
+        0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .card-pneumo {
+      max-width: 400px;
+      padding: 2rem;
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow:
+        8px 8px 16px var(--shadow-dark),
+        -8px -8px 16px var(--shadow-light);
+    }
+
+    .card-pneumo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg);
+      box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-pneumo h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card-pneumo p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .link-pneumo {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .link-pneumo:hover {
+      color: var(--accent-soft);
+      border-bottom-color: var(--accent-soft);
+    }
+
+    .toggle-pneumo-track {
+      width: 56px;
+      height: 30px;
+      border-radius: 15px;
+      background: var(--bg);
+      box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-pneumo-thumb {
+      width: 24px;
+      height: 24px;
+      background: var(--bg);
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow:
+        3px 3px 6px var(--shadow-dark),
+        -3px -3px 6px var(--shadow-light);
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .toggle-pneumo-track.active .toggle-pneumo-thumb {
+      transform: translateX(26px);
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      box-shadow:
+        2px 2px 4px var(--shadow-dark),
+        -2px -2px 4px var(--shadow-light),
+        0 0 8px rgba(99, 102, 241, 0.3);
+    }
+
+    @media (max-width: 640px) {
+      header { margin: 1rem 1rem 0; }
+      main { padding: 1.5rem 1rem 3rem; }
+      .hero { padding: 3.5rem 1.5rem; }
+      .showcase-item { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Неоморфизм — современный стиль, сочетающий плоский дизайн с мягкими тенями, создающими эффект «выдавливания» элементов из фона. Используются парные тени — тёмная и светлая — на монохромном фоне, а нажатое состояние передаётся через инвертированные (inset) тени. Стиль популярен в концептуальных UI и приложениях, где важна тактильная эстетика.</p>
+    </section>
+
+    <section class="showcase">
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="btn-neumo">Нажать</button>
+        <button class="btn-pneumo-accent">Акцент</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="list-pneumo">
+          <li>Первый элемент списка</li>
+          <li>Второй элемент списка</li>
+          <li>Третий элемент списка</li>
+          <li>Четвёртый элемент списка</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input type="text" class="input-pneumo" placeholder="Введите текст…">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="card-pneumo">
+          <div class="card-pneumo-icon">✦</div>
+          <h3>Заголовок карточки</h3>
+          <p>Содержимое карточки в стиле неоморфизма. Мягкие тени создают эффект объёма без использования ярких цветов.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="link-pneumo">Перейти к разделу</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div class="toggle-pneumo-track active" onclick="this.classList.toggle('active')">
+          <div class="toggle-pneumo-thumb"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>

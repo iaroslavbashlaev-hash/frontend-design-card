@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гибридный многослойный стиль — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap');
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --brutal-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+      --brutal-border: 3px solid rgba(255, 255, 255, 0.9);
+      --text: #f0f0f0;
+      --text-secondary: rgba(255, 255, 255, 0.65);
+      --text-muted: rgba(255, 255, 255, 0.4);
+      --accent-pink: #f72585;
+      --accent-cyan: #00f5d4;
+      --accent-yellow: #fee440;
+      --accent-purple: #a855f7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Decorative Background Elements ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(247, 37, 133, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -15%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-shape-1 {
+      position: fixed;
+      top: 30%;
+      left: 5%;
+      width: 200px;
+      height: 200px;
+      border: 2px solid rgba(168, 85, 247, 0.2);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .bg-shape-2 {
+      position: fixed;
+      top: 60%;
+      right: 8%;
+      width: 120px;
+      height: 120px;
+      background: rgba(254, 228, 64, 0.04);
+      border: 2px solid rgba(254, 228, 64, 0.15);
+      transform: rotate(45deg);
+      z-index: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .bg-shape-3 {
+      position: fixed;
+      top: 15%;
+      left: 50%;
+      width: 80px;
+      height: 80px;
+      background: rgba(247, 37, 133, 0.06);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 72px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent-pink); }
+
+    .profile-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 20px;
+      border: var(--brutal-border);
+      box-shadow: 3px 3px 0 rgba(255,255,255,0.3);
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .profile-link:hover {
+      background: var(--accent-cyan);
+      color: #0f0c29;
+      box-shadow: 5px 5px 0 rgba(0,245,212,0.4);
+      transform: translate(-2px, -2px);
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+      position: relative;
+    }
+    .hero::before {
+      content: 'HYBRID';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.02);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: -1;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 40px rgba(247, 37, 133, 0.2);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Glass Card ── */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: var(--brutal-border);
+      box-shadow: var(--brutal-shadow);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan), var(--accent-yellow));
+    }
+
+    /* ── Description ── */
+    .description {
+      text-align: center;
+    }
+    .description p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ── Layered Section ── */
+    .layered-section {
+      position: relative;
+      margin: 3rem 0;
+    }
+    .layered-section::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: -10px;
+      bottom: -10px;
+      border: 2px dashed rgba(255, 255, 255, 0.12);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .layer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .layer-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── Showcase Grid ── */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .showcase-item {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--brutal-border);
+      box-shadow: var(--brutal-shadow);
+      padding: 1.75rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .showcase-item:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.6);
+    }
+    .showcase-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .showcase-item:nth-child(1)::after { background: var(--accent-pink); }
+    .showcase-item:nth-child(2)::after { background: var(--accent-cyan); }
+    .showcase-item:nth-child(3)::after { background: var(--accent-yellow); }
+    .showcase-item:nth-child(4)::after { background: var(--accent-purple); }
+    .showcase-item:nth-child(5)::after { background: var(--accent-pink); }
+    .showcase-item:nth-child(6)::after { background: var(--accent-cyan); }
+
+    .showcase-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Demo Button ── */
+    .demo-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f0c29;
+      background: var(--accent-cyan);
+      border: 3px solid #0f0c29;
+      padding: 12px 28px;
+      box-shadow: 4px 4px 0 #0f0c29;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: all 0.15s ease;
+    }
+    .demo-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #0f0c29;
+      background: var(--accent-yellow);
+    }
+
+    /* ── Demo List ── */
+    .demo-list {
+      list-style: none;
+    }
+    .demo-list li {
+      font-size: 0.9rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .demo-list li:last-child { border-bottom: none; }
+    .demo-list li::before {
+      content: '→';
+      color: var(--accent-pink);
+      font-weight: 700;
+    }
+
+    /* ── Demo Input ── */
+    .demo-input {
+      width: 100%;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .demo-input::placeholder { color: var(--text-muted); }
+    .demo-input:focus {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 245, 212, 0.04);
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.15);
+    }
+
+    /* ── Demo Card ── */
+    .demo-card-inner {
+      background: rgba(255,255,255,0.04);
+      border: 2px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      position: relative;
+    }
+    .demo-card-inner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+    }
+    .demo-card-img {
+      height: 70px;
+      background: linear-gradient(135deg, rgba(247,37,133,0.12), rgba(168,85,247,0.12));
+    }
+    .demo-card-body {
+      padding: 1rem;
+    }
+    .demo-card-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .demo-card-body p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Demo Link ── */
+    .demo-link {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--accent-cyan);
+      padding-bottom: 2px;
+      transition: all 0.2s ease;
+    }
+    .demo-link:hover {
+      color: var(--accent-yellow);
+      border-bottom-color: var(--accent-yellow);
+    }
+
+    /* ── Demo Toggle ── */
+    .demo-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .demo-toggle.active {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+    .demo-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .demo-toggle.active::after {
+      transform: translateX(24px);
+      background: #0f0c29;
+    }
+
+    /* ── Decorative Overlapping Elements ── */
+    .deco-strip {
+      position: relative;
+      margin: 3rem 0;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .deco-box {
+      width: 80px;
+      height: 80px;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      mix-blend-mode: screen;
+    }
+    .deco-box:nth-child(1) {
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+      transform: rotate(-3deg);
+      z-index: 3;
+    }
+    .deco-box:nth-child(2) {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: rotate(2deg) translateY(-10px);
+      margin-left: -15px;
+      z-index: 2;
+    }
+    .deco-box:nth-child(3) {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      transform: rotate(-1deg) translateY(5px);
+      margin-left: -15px;
+      z-index: 1;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <!-- Decorative BG shapes -->
+  <div class="bg-shape-1"></div>
+  <div class="bg-shape-2"></div>
+  <div class="bg-shape-3"></div>
+
+  <div class="content-wrapper">
+
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">Fana<span>Tick</span>-Studio</a>
+      <a href="#" class="profile-link">Профиль</a>
+    </header>
+
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <h1>Hello World</h1>
+        <p>Столкновение стекла и брутализма — слои, текстуры, контрасты.</p>
+      </div>
+
+      <!-- Decorative overlapping boxes -->
+      <div class="deco-strip">
+        <div class="deco-box">Glass</div>
+        <div class="deco-box">Brutal</div>
+        <div class="deco-box">Layer</div>
+      </div>
+
+      <!-- Description -->
+      <div class="glass-card description">
+        <p>Гибридный многослойный стиль — это экспериментальное сочетание стекломорфизма и нео-брутализма. Матовое стекло с размытым фоном совмещается с жёсткими тенями и резкими рамками, создавая глубину через z-index и наложение. Такой подход используется на портфолио дизайнеров, креативных студий и экспериментальных арт-проектах.</p>
+      </div>
+
+      <!-- UI Showcase -->
+      <div class="layered-section">
+        <div class="layer-title">UI-элементы стиля</div>
+        <div class="layer-subtitle">Каждый компонент — слой в общей композиции</div>
+        <div class="showcase-grid">
+          <div class="showcase-item">
+            <div class="showcase-label">Это кнопка</div>
+            <button class="demo-btn">Действие</button>
+          </div>
+          <div class="showcase-item">
+            <div class="showcase-label">Это список</div>
+            <ul class="demo-list">
+              <li>Glassmorphism основа</li>
+              <li>Neo-brutalism акценты</li>
+              <li>Декоративные слои</li>
+              <li>Mix-blend эффекты</li>
+            </ul>
+          </div>
+          <div class="showcase-item">
+            <div class="showcase-label">Это поле ввода</div>
+            <input class="demo-input" type="text" placeholder="Введите запрос...">
+          </div>
+          <div class="showcase-item">
+            <div class="showcase-label">Это карточка</div>
+            <div class="demo-card-inner">
+              <div class="demo-card-img"></div>
+              <div class="demo-card-body">
+                <h4>Многослойный блок</h4>
+                <p>Контраст текстур и глубина через наложение.</p>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-item">
+            <div class="showcase-label">Это ссылка</div>
+            <a href="#" class="demo-link">Исследовать</a>
+          </div>
+          <div class="showcase-item">
+            <div class="showcase-label">Это переключатель</div>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div class="demo-toggle active" onclick="this.classList.toggle('active')"></div>
+              <span style="font-size:0.85rem;color:var(--text-secondary);">Эффект слоёв</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>© 2026 FanaTick-Studio. Гибридный многослойный стиль.</footer>
+
+  </div>
+
+</body>
+</html>

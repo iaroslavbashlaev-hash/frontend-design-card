@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нео-брутализм</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap');
+
+    :root {
+      --bg: #fef9ef;
+      --black: #000000;
+      --orange: #ff5722;
+      --green: #4caf50;
+      --blue: #2196f3;
+      --yellow: #ffeb3b;
+      --text: #000000;
+      --border: 2px solid #000;
+      --shadow: 4px 4px 0 #000;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: var(--yellow);
+      border-bottom: var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .profile-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--black);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      background: var(--bg);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .profile-link:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .profile-link:active {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      display: inline-block;
+      padding: 0.2rem 1.5rem;
+      background: var(--orange);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: 6px 6px 0 #000;
+      transform: rotate(-1deg);
+    }
+
+    .description {
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .description p {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .showcase-item {
+      background: #fff;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem;
+      transition: all 0.15s ease;
+    }
+
+    .showcase-item:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .showcase-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--black);
+      margin-bottom: 1rem;
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      background: var(--yellow);
+      border: 1.5px solid #000;
+      border-radius: 6px;
+    }
+
+    .nb-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nb-button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .nb-button:active {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+
+    .nb-list {
+      list-style: none;
+    }
+
+    .nb-list li {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      border: 1.5px solid #000;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      cursor: default;
+    }
+
+    .nb-list li:nth-child(1) { background: rgba(255,87,34,0.15); }
+    .nb-list li:nth-child(2) { background: rgba(76,175,80,0.15); }
+    .nb-list li:nth-child(3) { background: rgba(33,150,243,0.15); }
+    .nb-list li:nth-child(4) { background: rgba(255,235,59,0.25); }
+
+    .nb-list li:hover {
+      transform: translateX(4px);
+    }
+
+    .nb-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    .nb-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--black);
+      outline: none;
+      box-shadow: 3px 3px 0 #000;
+      transition: all 0.15s ease;
+    }
+
+    .nb-input::placeholder {
+      color: rgba(0,0,0,0.35);
+    }
+
+    .nb-input:focus {
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .nb-card {
+      border: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .nb-card-img {
+      height: 80px;
+      background: var(--green);
+      border-bottom: var(--border);
+      position: relative;
+    }
+
+    .nb-card-img::after {
+      content: '☀';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+    }
+
+    .nb-card-body {
+      padding: 1rem;
+      background: #fff;
+    }
+
+    .nb-card-body h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .nb-card-body p {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(0,0,0,0.65);
+    }
+
+    .nb-link {
+      color: var(--blue);
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .nb-link:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .nb-toggle {
+      position: relative;
+      width: 56px;
+      height: 30px;
+      background: var(--bg);
+      border: var(--border);
+      border-radius: 15px;
+      box-shadow: 3px 3px 0 #000;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nb-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: var(--black);
+      border-radius: 50%;
+      transition: all 0.2s ease;
+    }
+
+    .nb-toggle.active {
+      background: var(--green);
+    }
+
+    .nb-toggle.active::after {
+      left: 29px;
+      background: #fff;
+      border: 1.5px solid #000;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 1rem 1.5rem; }
+      main { padding: 2rem 1.25rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .showcase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Нео-брутализм — это современная интерпретация брутализма, сочетающая жёсткие чёрные рамки и резкие тени со скруглёнными углами, яркими заливками и игривой типографикой. В отличие от классического брутализма, здесь есть мягкость и дружелюбие — элементы выглядят как осязаемые объекты, которые «нажимаются». Этот стиль популярен у стартапов, креативных агентств и продуктовых лендингов.</p>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="nb-button">Нажми меня</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="nb-list">
+          <li>Жёсткие тени</li>
+          <li>Яркие цвета</li>
+          <li>Скруглённые углы</li>
+          <li>Чёрные рамки</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input type="text" class="nb-input" placeholder="Введите текст...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="nb-card">
+          <div class="nb-card-img"></div>
+          <div class="nb-card-body">
+            <h4>Весёлый блок</h4>
+            <p>Яркие заливки и чёткие границы создают осязаемый, игривый дизайн.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="nb-link">Перейти к примерам →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div class="nb-toggle active" onclick="this.classList.toggle('active')"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Типографика-first дизайн</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap');
+
+    :root {
+      --black: #111;
+      --white: #fff;
+      --accent: #ff3d00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      mix-blend-mode: normal;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .profile-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--black);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 0.6rem 1.5rem;
+      border: 2px solid var(--black);
+      transition: all 0.3s;
+    }
+
+    .profile-link:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(15rem, 40vw, 40rem);
+      text-transform: uppercase;
+      color: rgba(17,17,17,0.04);
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: -0.05em;
+      line-height: 0.8;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 12rem);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 .stroke-text {
+      -webkit-text-stroke: 2px var(--black);
+      color: transparent;
+    }
+
+    .hero h1 .accent-text {
+      color: var(--accent);
+    }
+
+    .hero-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--black);
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .description p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .description::before {
+      content: 'TYPE';
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(17,17,17,0.04);
+      letter-spacing: 0.3em;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 3rem 2rem 2rem;
+      border-top: 2px solid var(--black);
+    }
+
+    .showcase {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      padding: 2rem;
+      border: 2px solid var(--black);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .showcase-item:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .item-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .item-label::before {
+      content: '';
+      width: 20px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .typo-btn {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--black);
+      padding: 1rem 3rem;
+      border: 2px solid var(--black);
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .typo-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--accent);
+      transition: all 0.3s;
+    }
+
+    .typo-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .typo-btn:hover::after { bottom: 0; right: 0; }
+
+    .showcase-item:hover .typo-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .typo-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .typo-list li {
+      padding: 0.7rem 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(17,17,17,0.1);
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      transition: all 0.3s;
+    }
+
+    .showcase-item:hover .typo-list li { border-bottom-color: rgba(255,255,255,0.15); }
+
+    .typo-list li:last-child { border-bottom: none; }
+
+    .typo-list li .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      min-width: 24px;
+    }
+
+    .typo-list li:hover { padding-left: 0.5rem; }
+
+    .typo-input {
+      width: 100%;
+      padding: 0.9rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--black);
+      color: inherit;
+      outline: none;
+      transition: border-color 0.3s;
+      font-weight: 300;
+    }
+
+    .typo-input::placeholder { color: #999; }
+    .typo-input:focus { border-bottom-color: var(--accent); }
+    .showcase-item:hover .typo-input { border-bottom-color: rgba(255,255,255,0.3); color: var(--white); }
+    .showcase-item:hover .typo-input::placeholder { color: rgba(255,255,255,0.3); }
+    .showcase-item:hover .typo-input:focus { border-bottom-color: var(--accent); }
+
+    .typo-card {
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem;
+      background: rgba(17,17,17,0.03);
+      transition: background 0.3s;
+    }
+
+    .showcase-item:hover .typo-card { background: rgba(255,255,255,0.05); }
+
+    .typo-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .typo-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.7;
+      font-weight: 300;
+    }
+
+    .typo-link {
+      color: inherit;
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .typo-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.4s;
+    }
+
+    .typo-link:hover { color: var(--accent); }
+    .typo-link:hover::after { width: 100%; }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-track {
+      width: 52px;
+      height: 8px;
+      background: rgba(17,17,17,0.15);
+      border-radius: 0;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .showcase-item:hover .toggle-track { background: rgba(255,255,255,0.15); }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--black);
+      transition: all 0.3s;
+    }
+
+    .showcase-item:hover .toggle-track::after { background: var(--white); }
+
+    .toggle-track.active { background: var(--accent); }
+    .toggle-track.active::after {
+      left: 28px;
+      background: var(--accent);
+    }
+
+    .toggle-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .big-text-section {
+      padding: 6rem 2rem;
+      text-align: center;
+      border-top: 2px solid var(--black);
+      border-bottom: 2px solid var(--black);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .big-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 15rem);
+      text-transform: uppercase;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .big-text .line2 {
+      -webkit-text-stroke: 2px var(--black);
+      color: transparent;
+    }
+
+    .big-text .line3 {
+      color: var(--accent);
+      font-size: 0.6em;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; }
+      header { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg-text">TYPE</div>
+    <h1>
+      <span class="stroke-text">Hello</span><br>
+      <span class="accent-text">World</span>
+    </h1>
+    <div class="hero-line"></div>
+  </section>
+
+  <div class="description">
+    <p>Типографика-first дизайн ставит текст в центр визуального повествования. Гигантские буквы, контрастные пары шрифтов и минимум декора — текст сам становится главным визуальным элементом. Этот подход используется в fashion-индустрии, портфолио дизайнеров, редакционных сайтах и брендинге, где слово — это всё.</p>
+  </div>
+
+  <div class="big-text-section">
+    <div class="big-text">
+      <div>Буквы</div>
+      <div class="line2">Говорят</div>
+      <div class="line3">Громче всего</div>
+    </div>
+  </div>
+
+  <div class="section-label">Элементы</div>
+
+  <div class="showcase">
+    <div class="showcase-item">
+      <div class="item-label">Это кнопка</div>
+      <button class="typo-btn">Действие</button>
+    </div>
+
+    <div class="showcase-item">
+      <div class="item-label">Это список</div>
+      <ul class="typo-list">
+        <li><span class="num">01</span> Гигантский масштаб</li>
+        <li><span class="num">02</span> Контрастные шрифты</li>
+        <li><span class="num">03</span> Минимум декора</li>
+        <li><span class="num">04</span> Text-stroke эффекты</li>
+      </ul>
+    </div>
+
+    <div class="showcase-item">
+      <div class="item-label">Это поле ввода</div>
+      <input type="text" class="typo-input" placeholder="Введите текст...">
+    </div>
+
+    <div class="showcase-item">
+      <div class="item-label">Это карточка</div>
+      <div class="typo-card">
+        <h4>Сила слова</h4>
+        <p>Когда типографика становится главным героем, изображения отходят на второй план. Каждая буква — это архитектурный элемент.</p>
+      </div>
+    </div>
+
+    <div class="showcase-item">
+      <div class="item-label">Это ссылка</div>
+      <a href="#" class="typo-link">Смотреть шрифты →</a>
+    </div>
+
+    <div class="showcase-item">
+      <div class="item-label">Это переключатель</div>
+      <div class="toggle-wrapper">
+        <div class="toggle-track active" onclick="this.classList.toggle('active')"></div>
+        <span class="toggle-label">Жирный режим</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

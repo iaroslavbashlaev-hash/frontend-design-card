@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Киберпанк-стиль</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+    :root {
+      --bg: #0a0a0a;
+      --cyan: #00ffff;
+      --magenta: #ff00ff;
+      --green: #39ff14;
+      --deep-purple: #1a0033;
+      --panel-bg: rgba(10, 10, 30, 0.85);
+      --border: rgba(0, 255, 255, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--cyan);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 255, 0.03) 2px,
+        rgba(0, 255, 255, 0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(135deg, var(--deep-purple) 0%, transparent 50%),
+        linear-gradient(225deg, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, rgba(255, 0, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: -1;
+      perspective: 600px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan), 0 0 40px var(--cyan), 0 0 80px var(--cyan);
+      position: relative;
+    }
+
+    .logo::before {
+      content: '//';
+      color: var(--magenta);
+      margin-right: 8px;
+      text-shadow: 0 0 10px var(--magenta), 0 0 30px var(--magenta);
+    }
+
+    .profile {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--green);
+      text-shadow: 0 0 8px var(--green);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.2rem;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .profile::before {
+      content: '>';
+      margin-right: 6px;
+      color: var(--cyan);
+    }
+
+    .profile:hover {
+      background: rgba(0, 255, 255, 0.1);
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), inset 0 0 20px rgba(0, 255, 255, 0.05);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan), 0 0 40px var(--cyan), 0 0 80px var(--cyan);
+      position: relative;
+      animation: glitch 3s infinite;
+    }
+
+    .hero h1::before,
+    .hero h1::after {
+      content: 'Hello World';
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+    }
+
+    .hero h1::before {
+      color: var(--magenta);
+      text-shadow: 0 0 10px var(--magenta);
+      animation: glitch-top 3s infinite;
+      clip-path: inset(0 0 65% 0);
+    }
+
+    .hero h1::after {
+      color: var(--green);
+      text-shadow: 0 0 10px var(--green);
+      animation: glitch-bottom 3s infinite;
+      clip-path: inset(65% 0 0 0);
+    }
+
+    @keyframes glitch {
+      0%, 92%, 100% { transform: none; }
+      93% { transform: translateX(-4px) skewX(-1deg); }
+      94% { transform: translateX(4px) skewX(1deg); }
+      95% { transform: translateX(-2px); }
+    }
+
+    @keyframes glitch-top {
+      0%, 92%, 100% { transform: none; opacity: 0; }
+      93% { transform: translateX(-8px); opacity: 0.8; }
+      94% { transform: translateX(8px); opacity: 0.6; }
+      95% { transform: translateX(-4px); opacity: 0; }
+    }
+
+    @keyframes glitch-bottom {
+      0%, 92%, 100% { transform: none; opacity: 0; }
+      93% { transform: translateX(6px); opacity: 0.7; }
+      94% { transform: translateX(-6px); opacity: 0.5; }
+      95% { transform: translateX(3px); opacity: 0; }
+    }
+
+    .hud-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: rgba(0, 255, 255, 0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .description {
+      max-width: 750px;
+      margin: 0 auto 3rem;
+      padding: 1.5rem 2rem;
+      border: 1px solid var(--border);
+      background: var(--panel-bg);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(0, 255, 255, 0.7);
+      position: relative;
+    }
+
+    .description::before {
+      content: '[ SYS.INFO ]';
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      background: var(--bg);
+      padding: 0 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--magenta);
+      text-shadow: 0 0 8px var(--magenta);
+      letter-spacing: 2px;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .showcase-item {
+      border: 1px solid var(--border);
+      background: var(--panel-bg);
+      padding: 1.8rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .showcase-item:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1), inset 0 0 30px rgba(0, 255, 255, 0.03);
+    }
+
+    .showcase-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .showcase-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 30px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .item-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--magenta);
+      text-shadow: 0 0 6px var(--magenta);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .cyber-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--bg);
+      background: var(--cyan);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      cursor: pointer;
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    .cyber-btn:hover {
+      background: var(--magenta);
+      box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+      color: #fff;
+    }
+
+    .cyber-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cyber-list li {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      color: rgba(0, 255, 255, 0.8);
+      transition: all 0.2s;
+    }
+
+    .cyber-list li::before {
+      content: '▹';
+      color: var(--green);
+      margin-right: 10px;
+      text-shadow: 0 0 6px var(--green);
+    }
+
+    .cyber-list li:hover {
+      padding-left: 12px;
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .cyber-input {
+      width: 100%;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .cyber-input::placeholder {
+      color: rgba(0, 255, 255, 0.3);
+    }
+
+    .cyber-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.15), inset 0 0 20px rgba(0, 255, 255, 0.05);
+      background: rgba(0, 255, 255, 0.08);
+    }
+
+    .cyber-card {
+      border: 1px solid rgba(255, 0, 255, 0.3);
+      background: linear-gradient(135deg, rgba(26, 0, 51, 0.6), rgba(0, 255, 255, 0.03));
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .cyber-card::before {
+      content: 'DATA_BLOCK';
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255, 0, 255, 0.5);
+      letter-spacing: 3px;
+      position: absolute;
+      top: 8px;
+      right: 12px;
+    }
+
+    .cyber-card h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      color: var(--magenta);
+      text-shadow: 0 0 8px rgba(255, 0, 255, 0.5);
+      margin-bottom: 0.8rem;
+    }
+
+    .cyber-card p {
+      font-size: 0.9rem;
+      color: rgba(0, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    .cyber-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-decoration: none;
+      position: relative;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+    }
+
+    .cyber-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      transition: width 0.3s;
+    }
+
+    .cyber-link:hover {
+      color: var(--magenta);
+      text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+    }
+
+    .cyber-link:hover::after {
+      width: 100%;
+      background: var(--magenta);
+      box-shadow: 0 0 8px var(--magenta);
+    }
+
+    .cyber-link::before {
+      content: '[ ';
+      color: rgba(0, 255, 255, 0.4);
+    }
+
+    .cyber-link-end::after {
+      content: ' ]';
+      color: rgba(0, 255, 255, 0.4);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cyber-toggle {
+      width: 56px;
+      height: 28px;
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+      clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    }
+
+    .cyber-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      transition: all 0.3s;
+    }
+
+    .cyber-toggle.active {
+      background: rgba(255, 0, 255, 0.2);
+      border-color: var(--magenta);
+    }
+
+    .cyber-toggle.active::after {
+      left: 30px;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+    }
+
+    .toggle-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      color: rgba(0, 255, 255, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 1rem 1.5rem; }
+      .logo { font-size: 1.1rem; letter-spacing: 1px; }
+      main { padding: 2rem 1rem 3rem; }
+      .hero h1 { letter-spacing: 3px; }
+      .showcase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <div class="grid-bg"></div>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <div class="profile">Профиль</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hud-tag">&#47;&#47; system.output</div>
+      <h1>Hello World</h1>
+    </div>
+
+    <div class="description">
+      <p>Киберпанк — это визуальный стиль, вдохновлённый мрачным футуризмом, неоновыми городами и цифровой эстетикой. Характерны яркие кислотные свечения на тёмном фоне, глитч-эффекты и элементы, напоминающие интерфейсы HUD. Стиль активно используется в игровой индустрии, промо-сайтах технологических продуктов и фан-проектах.</p>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label">// Это кнопка</div>
+        <button class="cyber-btn">Активировать</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">// Это список</div>
+        <ul class="cyber-list">
+          <li>Нейро-интерфейс v2.7</li>
+          <li>Квантовый декриптор</li>
+          <li>Голографическая матрица</li>
+          <li>Кибер-протокол Sigma</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">// Это поле ввода</div>
+        <input type="text" class="cyber-input" placeholder="Введите команду...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">// Это карточка</div>
+        <div class="cyber-card">
+          <h4>Проект «Нексус»</h4>
+          <p>Автономная система мониторинга периметра. Статус: активен. Уровень угрозы: минимальный. Следующее обновление через 47 циклов.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">// Это ссылка</div>
+        <a href="#" class="cyber-link">Перейти в сеть<span class="cyber-link-end"></span></a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">// Это переключатель</div>
+        <div class="toggle-wrap">
+          <div class="cyber-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">STEALTH_MODE: ON</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

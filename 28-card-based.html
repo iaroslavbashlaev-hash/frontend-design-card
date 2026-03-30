@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточный дизайн — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600;700&family=Roboto:wght@400;500&display=swap');
+
+    :root {
+      --bg: #f0f0f0;
+      --card: #ffffff;
+      --text: #222;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --border: rgba(0,0,0,0.07);
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+      --shadow-hover: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+      --accent-1: #4361ee;
+      --accent-2: #f72585;
+      --accent-3: #10b981;
+      --accent-4: #f59e0b;
+      --accent-5: #8b5cf6;
+      --accent-6: #06b6d4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent-1); }
+
+    .profile-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .profile-link:hover {
+      background: rgba(67,97,238,0.06);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 3rem 0 2rem;
+    }
+    .hero h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Description ── */
+    .description {
+      text-align: center;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .description p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ── Category Filters ── */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: var(--card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+    .filter-btn.active {
+      background: var(--accent-1);
+      color: #fff;
+      border-color: var(--accent-1);
+    }
+
+    /* ── Cards Grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-accent {
+      height: 4px;
+      width: 100%;
+    }
+
+    .card-image {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #f8f8f8 0%, #eee 100%);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+    }
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .card-footer {
+      padding: 0.75rem 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .card-footer-tag {
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* ── UI Showcase ── */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .showcase-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .showcase-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .showcase-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-1);
+      margin-bottom: 1rem;
+    }
+
+    /* Demo elements */
+    .demo-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent-1);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 12px rgba(67,97,238,0.25);
+    }
+    .demo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(67,97,238,0.35);
+    }
+
+    .demo-list {
+      list-style: none;
+    }
+    .demo-list li {
+      font-size: 0.9rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-secondary);
+    }
+    .demo-list li:last-child { border-bottom: none; }
+    .demo-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .demo-list li:nth-child(1)::before { background: var(--accent-1); }
+    .demo-list li:nth-child(2)::before { background: var(--accent-2); }
+    .demo-list li:nth-child(3)::before { background: var(--accent-3); }
+    .demo-list li:nth-child(4)::before { background: var(--accent-4); }
+
+    .demo-input {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .demo-input::placeholder { color: #aaa; }
+    .demo-input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(67,97,238,0.1);
+      background: #fff;
+    }
+
+    .demo-card-inner {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      border-top: 4px solid var(--accent-5);
+    }
+    .demo-card-img {
+      height: 80px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(6,182,212,0.08));
+    }
+    .demo-card-body {
+      padding: 1rem;
+    }
+    .demo-card-body h4 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .demo-card-body p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .demo-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-1);
+      text-decoration: none;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .demo-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-1);
+      transition: width 0.25s ease;
+    }
+    .demo-link:hover::after { width: 100%; }
+
+    .demo-toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: #d4d4d4;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .demo-toggle.active { background: var(--accent-3); }
+    .demo-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .demo-toggle.active::after {
+      transform: translateX(22px);
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">Fana<span>Tick</span>-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Hello World</h1>
+      <p>Карточный интерфейс — удобная организация контента в визуальные блоки.</p>
+    </div>
+
+    <!-- Description -->
+    <div class="description">
+      <p>Карточный (Card-Based) дизайн — это подход, при котором контент организуется в отдельные визуальные блоки-карточки. Каждая карточка содержит законченную единицу информации: изображение, заголовок, описание и действие. Этот стиль широко применяется в Pinterest, Trello, интернет-магазинах и новостных агрегаторах.</p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filters">
+      <button class="filter-btn active">Все</button>
+      <button class="filter-btn">Дизайн</button>
+      <button class="filter-btn">Разработка</button>
+      <button class="filter-btn">Маркетинг</button>
+      <button class="filter-btn">Аналитика</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-1);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(67,97,238,0.08), rgba(67,97,238,0.18));">🎨</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-1);">Дизайн</div>
+          <div class="card-title">Основы UI/UX проектирования</div>
+          <div class="card-desc">Визуальная иерархия, типографика и принципы юзабилити для современных интерфейсов.</div>
+        </div>
+        <div class="card-footer">
+          <span>12 мин</span>
+          <span class="card-footer-tag" style="background:rgba(67,97,238,0.08);color:var(--accent-1);">Новое</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-2);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(247,37,133,0.06), rgba(247,37,133,0.14));">⚡</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-2);">Разработка</div>
+          <div class="card-title">Оптимизация производительности</div>
+          <div class="card-desc">Ленивая загрузка, code splitting и кеширование для быстрых веб-приложений.</div>
+        </div>
+        <div class="card-footer">
+          <span>8 мин</span>
+          <span class="card-footer-tag" style="background:rgba(247,37,133,0.08);color:var(--accent-2);">Важное</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-3);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(16,185,129,0.14));">📊</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-3);">Аналитика</div>
+          <div class="card-title">Метрики, которые важны</div>
+          <div class="card-desc">Отслеживание конверсий, когортный анализ и воронки продаж.</div>
+        </div>
+        <div class="card-footer">
+          <span>15 мин</span>
+          <span class="card-footer-tag" style="background:rgba(16,185,129,0.08);color:var(--accent-3);">Популярное</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-4);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(245,158,11,0.14));">🚀</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-4);">Маркетинг</div>
+          <div class="card-title">Growth-стратегии для стартапов</div>
+          <div class="card-desc">Вирусные механики, реферальные программы и контент-маркетинг.</div>
+        </div>
+        <div class="card-footer">
+          <span>10 мин</span>
+          <span class="card-footer-tag" style="background:rgba(245,158,11,0.08);color:var(--accent-4);">Тренд</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-5);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(139,92,246,0.06), rgba(139,92,246,0.14));">🔐</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-5);">Разработка</div>
+          <div class="card-title">Безопасность веб-приложений</div>
+          <div class="card-desc">XSS, CSRF, CSP-заголовки и лучшие практики защиты данных.</div>
+        </div>
+        <div class="card-footer">
+          <span>18 мин</span>
+          <span class="card-footer-tag" style="background:rgba(139,92,246,0.08);color:var(--accent-5);">Продвинутое</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent" style="background:var(--accent-6);"></div>
+        <div class="card-image" style="background:linear-gradient(135deg, rgba(6,182,212,0.06), rgba(6,182,212,0.14));">🧩</div>
+        <div class="card-body">
+          <div class="card-tag" style="color:var(--accent-6);">Дизайн</div>
+          <div class="card-title">Дизайн-системы с нуля</div>
+          <div class="card-desc">Токены, компоненты, паттерны и документация для масштабных проектов.</div>
+        </div>
+        <div class="card-footer">
+          <span>20 мин</span>
+          <span class="card-footer-tag" style="background:rgba(6,182,212,0.08);color:var(--accent-6);">Серия</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Showcase -->
+    <div class="section-title">UI-элементы стиля</div>
+    <div class="showcase-grid">
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="demo-btn">Загрузить ещё</button>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="demo-list">
+          <li>Адаптивные сетки</li>
+          <li>Hover-анимации</li>
+          <li>Цветовые акценты</li>
+          <li>Категории и теги</li>
+        </ul>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input class="demo-input" type="text" placeholder="Поиск по карточкам...">
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="demo-card-inner">
+          <div class="demo-card-img"></div>
+          <div class="demo-card-body">
+            <h4>Компактная карточка</h4>
+            <p>Мини-версия карточки для компонентов.</p>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="demo-link">Показать все категории</a>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div class="demo-toggle" onclick="this.classList.toggle('active')"></div>
+          <span style="font-size:0.88rem;color:var(--text-secondary);">Компактный вид</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

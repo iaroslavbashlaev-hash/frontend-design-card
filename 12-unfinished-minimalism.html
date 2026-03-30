@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Незавершённый минимализм</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=Inter:wght@300;400&display=swap');
+
+    :root {
+      --bg: #fafafa;
+      --text: #222;
+      --muted: #ccc;
+      --accent: #ff4444;
+      --ghost: rgba(34, 34, 34, 0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::after {
+      content: 'draft_v0.3_unfinished';
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      opacity: 0.5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px dashed var(--muted);
+    }
+
+    .logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+
+    .logo span {
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    .profile {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text);
+      opacity: 0.5;
+      border-bottom: 1px dashed var(--muted);
+      padding-bottom: 2px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .profile:hover {
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    .hero {
+      padding: 5rem 0 3rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '{ heading }';
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      position: relative;
+    }
+
+    .hero h1::after {
+      content: '_';
+      color: var(--accent);
+      opacity: 0.5;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0; }
+    }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .description {
+      max-width: 620px;
+      padding: 2rem 0;
+      border-bottom: 1px dashed var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    .description p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text);
+      opacity: 0.65;
+    }
+
+    .description p .bracket {
+      color: var(--accent);
+      opacity: 0.4;
+      font-size: 0.85em;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .showcase-item {
+      position: relative;
+      padding: 1.5rem 0;
+    }
+
+    .showcase-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 1px;
+      height: 100%;
+      background: var(--ghost);
+    }
+
+    .item-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px dashed rgba(204, 204, 204, 0.5);
+      padding-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .unfin-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text);
+      background: transparent;
+      border: 1px dashed var(--muted);
+      padding: 0.75rem 2rem;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+      opacity: 0.7;
+    }
+
+    .unfin-btn::after {
+      content: ' →';
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .unfin-btn:hover {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--text);
+    }
+
+    .unfin-btn:hover::after {
+      opacity: 0.6;
+    }
+
+    .unfin-list {
+      list-style: none;
+    }
+
+    .unfin-list li {
+      font-size: 0.9rem;
+      padding: 0.5rem 0;
+      color: var(--text);
+      opacity: 0.55;
+      border-bottom: 1px dashed rgba(204, 204, 204, 0.3);
+      transition: opacity 0.2s;
+    }
+
+    .unfin-list li::before {
+      content: '—  ';
+      color: var(--muted);
+    }
+
+    .unfin-list li:hover {
+      opacity: 0.85;
+    }
+
+    .unfin-list li:last-child {
+      opacity: 0.25;
+      font-style: italic;
+    }
+
+    .unfin-input {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--muted);
+      padding: 0.6rem 0;
+      width: 100%;
+      outline: none;
+      transition: all 0.3s;
+      opacity: 0.6;
+    }
+
+    .unfin-input::placeholder {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .unfin-input:focus {
+      opacity: 1;
+      border-bottom-style: solid;
+      border-color: var(--text);
+    }
+
+    .unfin-card {
+      border: 1px dashed var(--muted);
+      padding: 1.5rem;
+      position: relative;
+      opacity: 0.75;
+      overflow: visible;
+      transition: opacity 0.3s;
+    }
+
+    .unfin-card::before {
+      content: '[ card ]';
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: var(--bg);
+      padding: 0 6px;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    .unfin-card::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      width: 40%;
+      height: 40%;
+      border-right: 1px dashed var(--muted);
+      border-bottom: 1px dashed var(--muted);
+      opacity: 0.3;
+    }
+
+    .unfin-card:hover { opacity: 0.95; }
+
+    .unfin-card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .unfin-card p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text);
+      opacity: 0.5;
+    }
+
+    .unfin-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text);
+      text-decoration: none;
+      opacity: 0.5;
+      border-bottom: 1px dashed var(--muted);
+      padding-bottom: 1px;
+      transition: all 0.3s;
+    }
+
+    .unfin-link:hover {
+      opacity: 0.9;
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .unfin-toggle {
+      width: 44px;
+      height: 22px;
+      border: 1px dashed var(--muted);
+      border-radius: 11px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s;
+      opacity: 0.6;
+    }
+
+    .unfin-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .unfin-toggle.active {
+      border-style: solid;
+      border-color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .unfin-toggle.active::after {
+      left: 25px;
+      background: var(--accent);
+    }
+
+    .toggle-text {
+      font-size: 0.8rem;
+      color: var(--text);
+      opacity: 0.4;
+    }
+
+    .wip-marker {
+      display: inline-block;
+      font-size: 0.6rem;
+      color: var(--accent);
+      opacity: 0.35;
+      letter-spacing: 1px;
+      margin-left: 8px;
+      vertical-align: super;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 1.2rem 1.5rem; }
+      main { padding: 2rem 1.5rem 4rem; }
+      .showcase { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio <span>( )</span></a>
+    <div class="profile">Профиль</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Hello World</h1>
+      <p class="hero-sub">// todo: добавить подзаголовок</p>
+    </div>
+
+    <div class="description">
+      <p>Незавершённый минимализм — это эстетика намеренной недоделанности, где дизайн выглядит как черновик или прототип <span class="bracket">[</span>wireframe<span class="bracket">]</span>. Пунктирные линии, полупрозрачные элементы и видимые метки создают ощущение процесса. Такой стиль часто используется в портфолио дизайнеров, креативных агентств и экспериментальных веб-проектах.</p>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label">это кнопка <span class="wip-marker">wip</span></div>
+        <button class="unfin-btn">нажать</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">это список</div>
+        <ul class="unfin-list">
+          <li>Первый элемент</li>
+          <li>Второй элемент</li>
+          <li>Третий элемент</li>
+          <li>ещё не добавлено...</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">это поле ввода</div>
+        <input type="text" class="unfin-input" placeholder="placeholder_text...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">это карточка</div>
+        <div class="unfin-card">
+          <h4>Заголовок карточки</h4>
+          <p>Контент ещё в процессе. Здесь будет описание, но пока только набросок идеи и примерная структура текста.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">это ссылка</div>
+        <a href="#" class="unfin-link">перейти куда-то</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">это переключатель</div>
+        <div class="toggle-wrap">
+          <div class="unfin-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-text">вкл / выкл</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

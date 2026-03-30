@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Газетный стиль</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;800;900&display=swap');
+
+    :root {
+      --bg: #faf8f0;
+      --text: #1a1a1a;
+      --red: #8b0000;
+      --gray: #555;
+      --rule: #ddd;
+      --light-bg: #f4f1e8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lora', 'Georgia', serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 3rem;
+      border-bottom: 3px double var(--text);
+    }
+
+    .header-date {
+      font-size: 0.7rem;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo-wrap {
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .profile {
+      font-family: 'Lora', serif;
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-style: italic;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .profile:hover { color: var(--red); }
+
+    .top-rule {
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 3rem;
+      border-bottom: 1px solid var(--rule);
+      gap: 2rem;
+    }
+
+    .top-rule span {
+      font-size: 0.7rem;
+      color: var(--gray);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .top-rule .rule-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: var(--text);
+    }
+
+    .hero-byline {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--gray);
+      margin-top: 1rem;
+    }
+
+    .description {
+      columns: 2;
+      column-gap: 2.5rem;
+      column-rule: 1px solid var(--rule);
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .description p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .description p::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.5rem;
+      margin-top: 0.15rem;
+      color: var(--red);
+    }
+
+    .section-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .section-rule::before,
+    .section-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .section-rule span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    .showcase {
+      columns: 2;
+      column-gap: 2.5rem;
+      column-rule: 1px solid var(--rule);
+    }
+
+    .showcase-item {
+      break-inside: avoid;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .item-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .news-btn {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--text);
+      border: none;
+      padding: 0.7rem 2rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .news-btn:hover {
+      background: var(--red);
+    }
+
+    .news-list {
+      list-style: none;
+    }
+
+    .news-list li {
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted var(--rule);
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .news-list li::before {
+      content: '§ ';
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .news-list li:last-child { border: none; }
+
+    .news-input {
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--light-bg);
+      border: 1px solid var(--rule);
+      padding: 0.7rem 1rem;
+      width: 100%;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .news-input::placeholder {
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .news-input:focus {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.06);
+    }
+
+    .news-card {
+      border: 1px solid var(--rule);
+      padding: 1.2rem;
+      background: var(--light-bg);
+    }
+
+    .news-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+
+    .news-card p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--gray);
+      text-align: justify;
+    }
+
+    .news-card .card-meta {
+      font-size: 0.7rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    .news-link {
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      color: var(--red);
+      text-decoration: none;
+      font-style: italic;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .news-link:hover {
+      border-color: var(--red);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .news-toggle {
+      width: 42px;
+      height: 22px;
+      background: var(--rule);
+      border-radius: 11px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .news-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+    }
+
+    .news-toggle.active {
+      background: var(--red);
+    }
+
+    .news-toggle.active::after {
+      left: 23px;
+    }
+
+    .toggle-text {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--gray);
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0.8rem 1.5rem; }
+      .logo { font-size: 1.4rem; }
+      .top-rule { padding: 0.4rem 1.5rem; }
+      main { padding: 1.5rem 1.5rem 3rem; }
+      .description { columns: 1; }
+      .showcase { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <span class="header-date">26 марта 2026</span>
+    <div class="logo-wrap">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+      <div class="logo-subtitle">Цифровая газета</div>
+    </div>
+    <span class="profile">Профиль</span>
+  </header>
+
+  <div class="top-rule">
+    <span>Последние новости</span>
+    <div class="rule-line"></div>
+    <span>Выпуск №42</span>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div class="hero-kicker">Главная новость дня</div>
+      <h1>Hello World</h1>
+      <div class="hero-byline">Редакция FanaTick-Studio • Специальный выпуск</div>
+    </div>
+
+    <div class="description">
+      <p>Газетный стиль в веб-дизайне воспроизводит верстку классических печатных изданий: многоколоночные макеты, засечные шрифты и строгую иерархию заголовков. Буквица, тонкие линейки между колонками и выключка по ширине создают знакомое ощущение утренней газеты. Этот стиль идеально подходит для новостных порталов, онлайн-журналов и блогов с длинными текстовыми материалами.</p>
+    </div>
+
+    <div class="section-rule"><span>Элементы интерфейса</span></div>
+
+    <div class="showcase">
+      <div class="showcase-item">
+        <div class="item-label">Это кнопка</div>
+        <button class="news-btn">Подписаться</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это список</div>
+        <ul class="news-list">
+          <li>Политика и общество</li>
+          <li>Наука и технологии</li>
+          <li>Культура и искусство</li>
+          <li>Спорт и здоровье</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это поле ввода</div>
+        <input type="text" class="news-input" placeholder="Поиск по архиву...">
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это карточка</div>
+        <div class="news-card">
+          <h4>Новая эра цифровой типографики</h4>
+          <p>Современные веб-технологии позволяют воспроизвести на экране лучшие традиции печатного дизайна, добавив интерактивность и адаптивность.</p>
+          <div class="card-meta">Колонка редактора</div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это ссылка</div>
+        <a href="#" class="news-link">Читать полную версию статьи →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="item-label">Это переключатель</div>
+        <div class="toggle-wrap">
+          <div class="news-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-text">Ночной режим</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

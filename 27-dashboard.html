@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дашборд-дизайн — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --sidebar: #1a1a2e;
+      --sidebar-hover: #252547;
+      --primary: #4361ee;
+      --accent: #f72585;
+      --text: #1a1a2e;
+      --text-secondary: #6c7293;
+      --text-muted: #a0a4b8;
+      --border: #e8eaf0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 64px 1fr;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar);
+      color: #c8cce0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .sidebar-logo span { color: var(--primary); }
+
+    .sidebar-nav {
+      padding: 1rem 0.75rem;
+      flex: 1;
+    }
+
+    .sidebar-section {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #5a5e80;
+      padding: 1.25rem 0.75rem 0.5rem;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #9498b4;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .sidebar-item:hover {
+      background: var(--sidebar-hover);
+      color: #fff;
+    }
+    .sidebar-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .sidebar-item-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .sidebar-profile {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .sidebar-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .sidebar-profile-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e0e3f0;
+    }
+    .sidebar-profile-role {
+      font-size: 0.72rem;
+      color: #6c7293;
+    }
+
+    /* ── Top Bar / Header ── */
+    .topbar {
+      grid-area: header;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      width: 260px;
+      transition: all 0.2s ease;
+    }
+    .search-bar:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+    .search-bar-icon { color: var(--text-muted); font-size: 0.85rem; }
+    .search-bar input {
+      border: none;
+      background: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      width: 100%;
+    }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    .topbar-profile {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .topbar-profile:hover {
+      background: rgba(67,97,238,0.06);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ── Main Content ── */
+    .main {
+      grid-area: main;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    /* ── Hello World ── */
+    .hero-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Stat Cards ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .stat-change.up {
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .stat-change.down {
+      color: var(--accent);
+      background: rgba(247, 37, 133, 0.08);
+    }
+
+    /* ── Chart (CSS bars) ── */
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .chart-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 160px;
+      padding-top: 1rem;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar {
+      width: 100%;
+      max-width: 40px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--primary);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .bar:hover { opacity: 0.8; }
+    .bar-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── Progress bars ── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .progress-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      min-width: 100px;
+      color: var(--text-secondary);
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 0.6s ease;
+    }
+    .progress-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      min-width: 36px;
+      text-align: right;
+      color: var(--text-secondary);
+    }
+
+    /* ── Table ── */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.85rem 1.5rem;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(67, 97, 238, 0.02); }
+    td.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .badge-success { background: rgba(16,185,129,0.1); color: var(--success); }
+    .badge-warning { background: rgba(245,158,11,0.1); color: var(--warning); }
+    .badge-danger  { background: rgba(247,37,133,0.08); color: var(--accent); }
+    .badge-info    { background: rgba(67,97,238,0.08); color: var(--primary); }
+
+    /* ── Description ── */
+    .description-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .description-block p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── UI Showcase ── */
+    .showcase-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .showcase-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .showcase-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Demo elements */
+    .demo-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .demo-btn:hover {
+      background: #3a56d4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(67,97,238,0.3);
+    }
+
+    .demo-list {
+      list-style: none;
+    }
+    .demo-list li {
+      font-size: 0.88rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .demo-list li:last-child { border-bottom: none; }
+    .demo-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .demo-input {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .demo-input::placeholder { color: var(--text-muted); }
+    .demo-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67,97,238,0.08);
+    }
+
+    .demo-card-inner {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .demo-card-top {
+      height: 80px;
+      background: linear-gradient(135deg, rgba(67,97,238,0.1), rgba(247,37,133,0.08));
+    }
+    .demo-card-content {
+      padding: 1rem;
+    }
+    .demo-card-content h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .demo-card-content p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .demo-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .demo-link:hover { text-decoration: underline; }
+    .demo-link::after { content: ' →'; }
+
+    .demo-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #d4d6e0;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .demo-toggle.active { background: var(--primary); }
+    .demo-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .demo-toggle.active::after {
+      transform: translateX(20px);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        grid-template-areas: "header" "main";
+        grid-template-columns: 1fr;
+        grid-template-rows: 64px 1fr;
+      }
+      .sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo" style="text-decoration:none;color:inherit;">Fana<span>Tick</span>-Studio</a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Основное</div>
+      <a class="sidebar-item active" href="#">
+        <span class="sidebar-item-icon">📊</span> Дашборд
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📈</span> Аналитика
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">👥</span> Пользователи
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">💬</span> Сообщения
+      </a>
+      <div class="sidebar-section">Система</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">⚙️</span> Настройки
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📋</span> Логи
+      </a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar">АП</div>
+      <div>
+        <div class="sidebar-profile-name">Алексей П.</div>
+        <div class="sidebar-profile-role">Администратор</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-title">Обзор</div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <span class="search-bar-icon">🔍</span>
+        <input type="text" placeholder="Поиск...">
+      </div>
+      <a href="#" class="topbar-profile">Профиль</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <h1 class="hero-title">Hello World</h1>
+    <p class="hero-subtitle">Панель управления с ключевыми метриками и данными.</p>
+
+    <!-- Description -->
+    <div class="description-block">
+      <p>Дашборд-дизайн — это интерфейс для визуализации данных и управления системой. Он строится на сетке карточек со статистикой, графиками и таблицами. Используется в админ-панелях, CRM-системах, финансовых приложениях и аналитических платформах.</p>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Выручка</div>
+        <div class="stat-value">₽1.24M</div>
+        <div class="stat-change up">↑ 12.5%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Пользователи</div>
+        <div class="stat-value">8,492</div>
+        <div class="stat-change up">↑ 8.1%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Заказы</div>
+        <div class="stat-value">1,038</div>
+        <div class="stat-change down">↓ 3.2%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Конверсия</div>
+        <div class="stat-value">4.6%</div>
+        <div class="stat-change up">↑ 0.8%</div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card">
+      <div class="chart-title">Активность по дням</div>
+      <div class="bar-chart">
+        <div class="bar-col"><div class="bar" style="height:45%;"></div><span class="bar-label">Пн</span></div>
+        <div class="bar-col"><div class="bar" style="height:70%;"></div><span class="bar-label">Вт</span></div>
+        <div class="bar-col"><div class="bar" style="height:55%;"></div><span class="bar-label">Ср</span></div>
+        <div class="bar-col"><div class="bar" style="height:85%;"></div><span class="bar-label">Чт</span></div>
+        <div class="bar-col"><div class="bar" style="height:60%;background:var(--accent);"></div><span class="bar-label">Пт</span></div>
+        <div class="bar-col"><div class="bar" style="height:35%;"></div><span class="bar-label">Сб</span></div>
+        <div class="bar-col"><div class="bar" style="height:25%;"></div><span class="bar-label">Вс</span></div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div class="progress-row">
+          <span class="progress-name">Продажи</span>
+          <div class="progress-track"><div class="progress-fill" style="width:78%;background:var(--primary);"></div></div>
+          <span class="progress-value">78%</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-name">Трафик</span>
+          <div class="progress-track"><div class="progress-fill" style="width:62%;background:var(--accent);"></div></div>
+          <span class="progress-value">62%</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-name">Отзывы</span>
+          <div class="progress-track"><div class="progress-fill" style="width:91%;background:var(--success);"></div></div>
+          <span class="progress-value">91%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Последние операции</h3>
+        <span class="badge badge-info">5 записей</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Клиент</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th>Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">#1042</td>
+            <td>Иванов А.</td>
+            <td class="mono">₽ 15,200</td>
+            <td><span class="badge badge-success">Оплачено</span></td>
+            <td>25.03.2026</td>
+          </tr>
+          <tr>
+            <td class="mono">#1041</td>
+            <td>Петрова М.</td>
+            <td class="mono">₽ 8,750</td>
+            <td><span class="badge badge-warning">В обработке</span></td>
+            <td>24.03.2026</td>
+          </tr>
+          <tr>
+            <td class="mono">#1040</td>
+            <td>Сидоров К.</td>
+            <td class="mono">₽ 32,400</td>
+            <td><span class="badge badge-success">Оплачено</span></td>
+            <td>24.03.2026</td>
+          </tr>
+          <tr>
+            <td class="mono">#1039</td>
+            <td>Козлова Е.</td>
+            <td class="mono">₽ 4,100</td>
+            <td><span class="badge badge-danger">Отменено</span></td>
+            <td>23.03.2026</td>
+          </tr>
+          <tr>
+            <td class="mono">#1038</td>
+            <td>Новиков Д.</td>
+            <td class="mono">₽ 21,600</td>
+            <td><span class="badge badge-success">Оплачено</span></td>
+            <td>23.03.2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- UI Showcase -->
+    <div class="showcase-title">UI-элементы стиля</div>
+    <div class="showcase-grid">
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="demo-btn">Экспорт данных</button>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="demo-list">
+          <li>Метрики за квартал</li>
+          <li>Отчёт по пользователям</li>
+          <li>Финансовая сводка</li>
+          <li>Активность команды</li>
+        </ul>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input class="demo-input" type="text" placeholder="Фильтр по имени...">
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="demo-card-inner">
+          <div class="demo-card-top"></div>
+          <div class="demo-card-content">
+            <h4>Отчёт Q1</h4>
+            <p>Ежеквартальная аналитика продаж и конверсий.</p>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="demo-link">Смотреть все отчёты</a>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div class="demo-toggle active" onclick="this.classList.toggle('active')"></div>
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Автообновление</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

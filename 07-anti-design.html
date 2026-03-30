@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Антидизайн — FanaTick-Studio</title>
+  <style>
+    :root {
+      --magenta: #ff00ff;
+      --green: #00ff00;
+      --blue: #0000ff;
+      --red: #ff0000;
+      --black: #000000;
+      --cyan: #00ffff;
+      --yellow: #ffff00;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', serif;
+      background: var(--black);
+      color: var(--green);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--magenta);
+      border-bottom: 5px dashed var(--green);
+      position: relative;
+      z-index: 100;
+      mix-blend-mode: normal;
+    }
+
+    .logo {
+      font-family: 'Comic Sans MS', 'Papyrus', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--yellow);
+      text-shadow: 3px 3px 0 var(--blue), -2px -2px 0 var(--red);
+      transform: rotate(-3deg);
+      display: inline-block;
+      text-decoration: line-through;
+    }
+
+    .profile-link {
+      font-family: 'Papyrus', fantasy;
+      font-size: 1.3rem;
+      color: var(--black);
+      background: var(--green);
+      padding: 0.5rem 1.2rem;
+      text-decoration: none;
+      border: 3px dotted var(--red);
+      transform: rotate(5deg);
+      display: inline-block;
+      cursor: pointer;
+      animation: wobble 2s infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(5deg); }
+      25% { transform: rotate(-3deg) scale(1.05); }
+      50% { transform: rotate(7deg) scale(0.95); }
+      75% { transform: rotate(-5deg); }
+    }
+
+    main {
+      padding: 2rem;
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-family: 'Comic Sans MS', cursive;
+      font-size: clamp(3rem, 12vw, 9rem);
+      font-weight: 700;
+      color: var(--magenta);
+      text-shadow: 5px 5px 0 var(--cyan), -5px -5px 0 var(--red), 10px 0 0 var(--green);
+      transform: rotate(-5deg) skewX(10deg);
+      mix-blend-mode: difference;
+      animation: glitchText 3s infinite;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    @keyframes glitchText {
+      0%, 90%, 100% { transform: rotate(-5deg) skewX(10deg); }
+      92% { transform: rotate(-5deg) skewX(10deg) translateX(-8px); text-shadow: 5px 5px 0 var(--red), -5px -5px 0 var(--green); }
+      94% { transform: rotate(-5deg) skewX(10deg) translateX(8px); text-shadow: -5px 5px 0 var(--cyan), 5px -5px 0 var(--magenta); }
+      96% { transform: rotate(-5deg) skewX(10deg) translateY(-5px); }
+    }
+
+    .hero::before {
+      content: 'ERROR 404';
+      position: absolute;
+      top: 10%;
+      right: 5%;
+      font-family: 'Papyrus', fantasy;
+      font-size: 3rem;
+      color: var(--red);
+      transform: rotate(25deg);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '¿¿¿';
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      font-size: 4rem;
+      color: var(--yellow);
+      transform: rotate(-15deg);
+      opacity: 0.5;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(-15deg); }
+      to { transform: rotate(345deg); }
+    }
+
+    .description {
+      background: var(--blue);
+      color: var(--yellow);
+      font-family: 'Papyrus', fantasy;
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      line-height: 1.8;
+      padding: 2rem;
+      border: 4px solid var(--magenta);
+      margin-bottom: 3rem;
+      transform: rotate(1deg);
+      box-shadow: -10px 10px 0 var(--red), 10px -10px 0 var(--green);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      padding: 1.5rem;
+      position: relative;
+      border: 3px solid;
+    }
+
+    .showcase-item:nth-child(1) {
+      background: var(--red);
+      border-color: var(--cyan);
+      transform: rotate(-2deg);
+    }
+    .showcase-item:nth-child(2) {
+      background: var(--blue);
+      border-color: var(--yellow);
+      transform: rotate(3deg);
+    }
+    .showcase-item:nth-child(3) {
+      background: var(--magenta);
+      border-color: var(--green);
+      transform: rotate(-1deg);
+    }
+    .showcase-item:nth-child(4) {
+      background: var(--green);
+      border-color: var(--red);
+      transform: rotate(2deg);
+      color: var(--black);
+    }
+    .showcase-item:nth-child(5) {
+      background: var(--yellow);
+      border-color: var(--blue);
+      transform: rotate(-3deg);
+      color: var(--black);
+    }
+    .showcase-item:nth-child(6) {
+      background: var(--cyan);
+      border-color: var(--magenta);
+      transform: rotate(1.5deg);
+      color: var(--black);
+    }
+
+    .showcase-label {
+      font-family: 'Comic Sans MS', cursive;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      text-decoration: underline wavy;
+      text-underline-offset: 4px;
+    }
+
+    .anti-btn {
+      font-family: 'Papyrus', fantasy;
+      font-size: 1.3rem;
+      padding: 0.8rem 2rem;
+      background: var(--yellow);
+      color: var(--blue);
+      border: 4px dashed var(--black);
+      cursor: pointer;
+      transform: skewX(-10deg);
+      transition: transform 0.3s;
+      text-decoration: line-through;
+    }
+
+    .anti-btn:hover {
+      transform: skewX(10deg) scale(1.1);
+      background: var(--magenta);
+      color: var(--green);
+    }
+
+    .anti-list {
+      list-style-type: '☠ ';
+      padding-left: 2rem;
+      font-family: 'Times New Roman', serif;
+      font-size: 1.1rem;
+    }
+
+    .anti-list li {
+      padding: 0.5rem 0;
+      border-bottom: 2px dotted currentColor;
+    }
+
+    .anti-list li:nth-child(1) { font-family: 'Comic Sans MS', cursive; font-size: 1.4rem; }
+    .anti-list li:nth-child(2) { font-family: 'Papyrus', fantasy; font-style: italic; }
+    .anti-list li:nth-child(3) { font-family: 'Times New Roman', serif; text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.8rem; }
+
+    .anti-input {
+      width: 100%;
+      font-family: 'Comic Sans MS', cursive;
+      font-size: 1.1rem;
+      padding: 0.8rem 1rem;
+      background: var(--black);
+      color: var(--green);
+      border: 3px solid var(--green);
+      outline: none;
+      transform: rotate(-1deg);
+    }
+
+    .anti-input:focus {
+      border-color: var(--magenta);
+      color: var(--magenta);
+      animation: inputGlitch 0.3s;
+    }
+
+    @keyframes inputGlitch {
+      0% { transform: rotate(-1deg); }
+      25% { transform: rotate(2deg) translateX(3px); }
+      50% { transform: rotate(-2deg) translateX(-3px); }
+      75% { transform: rotate(1deg); }
+      100% { transform: rotate(-1deg); }
+    }
+
+    .anti-input::placeholder {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .anti-card {
+      border: 4px double var(--black);
+      overflow: hidden;
+      transform: skewY(-2deg);
+    }
+
+    .anti-card-header {
+      padding: 0.8rem 1rem;
+      background: var(--black);
+      color: var(--magenta);
+      font-family: 'Comic Sans MS', cursive;
+      font-size: 1.1rem;
+      border-bottom: 3px dashed var(--cyan);
+    }
+
+    .anti-card-body {
+      padding: 1rem;
+      font-family: 'Papyrus', fantasy;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .anti-link {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--blue);
+      text-decoration: overline underline line-through;
+      text-decoration-color: var(--red);
+      text-decoration-style: wavy;
+      display: inline-block;
+      transform: rotate(3deg);
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .anti-link:hover {
+      color: var(--green);
+      transform: rotate(-10deg) scale(1.2);
+      text-decoration-color: var(--magenta);
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .anti-toggle {
+      width: 80px;
+      height: 40px;
+      border: 3px solid var(--magenta);
+      background: var(--black);
+      position: relative;
+      cursor: pointer;
+      transform: skewX(-15deg);
+    }
+
+    .anti-toggle::after {
+      content: '✕';
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      width: 30px;
+      height: 30px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--yellow);
+      transition: transform 0.3s;
+      border: 2px dashed var(--green);
+    }
+
+    .anti-toggle.active::after {
+      content: '✓';
+      transform: translateX(38px);
+      background: var(--green);
+      color: var(--black);
+    }
+
+    .anti-toggle.active {
+      border-color: var(--green);
+      background: rgba(0, 255, 0, 0.15);
+    }
+
+    .toggle-label {
+      font-family: 'Comic Sans MS', cursive;
+      font-size: 0.95rem;
+    }
+
+    .floating-decor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.12;
+      font-size: 8rem;
+      animation: floatAround 20s linear infinite;
+    }
+
+    .floating-decor:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; color: var(--magenta); }
+    .floating-decor:nth-child(2) { top: 60%; right: 10%; animation-delay: -7s; color: var(--green); }
+    .floating-decor:nth-child(3) { bottom: 10%; left: 30%; animation-delay: -14s; color: var(--cyan); }
+
+    @keyframes floatAround {
+      0% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(90deg) translateY(-20px); }
+      50% { transform: rotate(180deg) translateY(0); }
+      75% { transform: rotate(270deg) translateY(20px); }
+      100% { transform: rotate(360deg) translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+      .showcase-item {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <div class="floating-decor">✦</div>
+  <div class="floating-decor">⚡</div>
+  <div class="floating-decor">◉</div>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Антидизайн — это намеренное нарушение всех классических правил дизайна. Конфликтующие кислотные цвета, «плохие» шрифтовые комбинации, хаотичное расположение элементов и сломанная сетка создают ощущение визуального бунта. Стиль используется в андеграундных проектах, экспериментальном искусстве и платформах, бросающих вызов конвенциям.</p>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это кнопка</div>
+        <button class="anti-btn">н а ж м и</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это список</div>
+        <ul class="anti-list">
+          <li>Первый элемент (или нет?)</li>
+          <li>Второй пункт чего-то</li>
+          <li>Третий и последний</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это поле ввода</div>
+        <input type="text" class="anti-input" placeholder="зачем ты это пишешь?">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это карточка</div>
+        <div class="anti-card">
+          <div class="anti-card-header">~~ Карточка ~~</div>
+          <div class="anti-card-body">
+            Содержимое этой карточки существует вопреки всем правилам. Или не существует. Кто знает.
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это ссылка</div>
+        <a href="#" class="anti-link">куда-то туда →</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">※ Это переключатель</div>
+        <div class="toggle-container">
+          <div class="anti-toggle" onclick="this.classList.toggle('active')"></div>
+          <span class="toggle-label">вкл? выкл? неважно</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

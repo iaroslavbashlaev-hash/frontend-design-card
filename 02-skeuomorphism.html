@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Скевоморфизм — FanaTick-Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+    :root {
+      --bg: #e8e0d0;
+      --bg-light: #f5eedc;
+      --bg-dark: #d5cbb5;
+      --leather: #8b7355;
+      --wood: #c4b998;
+      --text: #3d3229;
+      --text-light: #6b5d4f;
+      --gold: #b8960c;
+      --highlight: rgba(255, 255, 255, 0.5);
+      --shadow-soft: rgba(0, 0, 0, 0.15);
+      --shadow-hard: rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, 'Palatino Linotype', Palatino, serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f5f0e8 0%, #e0d5c0 50%, #d5cbb5 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 1.5rem auto 0;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, #f5eedc 0%, #e8dcc8 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom-color: rgba(0, 0, 0, 0.15);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 2px 6px rgba(0, 0, 0, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .profile-link {
+      font-size: 0.9rem;
+      color: var(--leather);
+      text-decoration: none;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      padding: 0.4rem 1.2rem;
+      background: linear-gradient(180deg, #f0e8d8 0%, #ddd2bc 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-top-color: rgba(255, 255, 255, 0.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: box-shadow 0.2s;
+    }
+
+    .profile-link:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, #f0e8d8 0%, #e4d9c4 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom-color: rgba(0, 0, 0, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--text);
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8),
+        0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .description {
+      padding: 2rem 2.5rem;
+      background: linear-gradient(180deg, #faf4e8 0%, #efe6d4 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 3px 8px rgba(0, 0, 0, 0.12);
+      margin-bottom: 2.5rem;
+    }
+
+    .description p {
+      font-size: 1rem;
+      color: var(--text-light);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .showcase-item {
+      background: linear-gradient(180deg, #efe6d4 0%, #e4d9c4 100%);
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-bottom-color: rgba(0, 0, 0, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .showcase-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--leather);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-skeu {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: linear-gradient(180deg, #f5eedc 0%, #d8ceb5 60%, #c8bca0 100%);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-top-color: rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+      cursor: pointer;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.05),
+        0 3px 6px rgba(0, 0, 0, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.15);
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .btn-skeu:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.05),
+        0 4px 10px rgba(0, 0, 0, 0.25),
+        0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-skeu:active {
+      transform: translateY(1px);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .list-skeu {
+      list-style: none;
+      padding: 0;
+      background: linear-gradient(180deg, #faf4e8, #f0e8d6);
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      max-width: 400px;
+    }
+
+    .list-skeu li {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.02) 100%);
+    }
+
+    .list-skeu li:last-child {
+      border-bottom: none;
+    }
+
+    .list-skeu li::before {
+      content: '◆';
+      margin-right: 0.75rem;
+      color: var(--leather);
+      font-size: 0.6rem;
+      vertical-align: middle;
+    }
+
+    .input-skeu {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.75rem 1rem;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: linear-gradient(180deg, #e8dcc8 0%, #f0e8d6 6%, #faf4e8 100%);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-top-color: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.5);
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    .input-skeu::placeholder {
+      color: #a89880;
+    }
+
+    .input-skeu:focus {
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.12),
+        0 0 0 2px rgba(139, 115, 85, 0.3);
+    }
+
+    .card-skeu {
+      max-width: 400px;
+      padding: 2rem;
+      background: linear-gradient(180deg, #faf4e8 0%, #ede4d0 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom-color: rgba(0, 0, 0, 0.15);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.18),
+        0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-skeu h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .card-skeu p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .link-skeu {
+      font-size: 0.95rem;
+      color: var(--leather);
+      text-decoration: underline;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: color 0.2s;
+    }
+
+    .link-skeu:hover {
+      color: var(--gold);
+    }
+
+    .toggle-skeu-track {
+      width: 56px;
+      height: 28px;
+      background: linear-gradient(180deg, #c8bca0 0%, #d8ceb5 100%);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: background 0.3s;
+    }
+
+    .toggle-skeu-track.active {
+      background: linear-gradient(180deg, #8b7355 0%, #a0865e 100%);
+    }
+
+    .toggle-skeu-thumb {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(180deg, #f5eedc 0%, #ddd2bc 100%);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 2px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-skeu-track.active .toggle-skeu-thumb {
+      transform: translateX(27px);
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 0 1rem 3rem; }
+      .hero { padding: 3rem 1.5rem; }
+      .showcase-item { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <a href="#" class="profile-link">Профиль</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello World</h1>
+    </section>
+
+    <section class="description">
+      <p>Скевоморфизм — стиль интерфейсов, имитирующий текстуры и формы реальных объектов: дерево, кожу, металл. Элементы выглядят объёмными благодаря многослойным теням, бликам и градиентам. Этот подход был визитной карточкой ранних версий iOS и macOS, он делает интерфейс интуитивно понятным через знакомые тактильные метафоры.</p>
+    </section>
+
+    <section class="showcase">
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это кнопка</div>
+        <button class="btn-skeu">Нажать</button>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это список</div>
+        <ul class="list-skeu">
+          <li>Первый элемент списка</li>
+          <li>Второй элемент списка</li>
+          <li>Третий элемент списка</li>
+          <li>Четвёртый элемент списка</li>
+        </ul>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это поле ввода</div>
+        <input type="text" class="input-skeu" placeholder="Введите текст…">
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это карточка</div>
+        <div class="card-skeu">
+          <h3>Заголовок карточки</h3>
+          <p>Содержимое карточки со скевоморфной стилизацией. Обратите внимание на текстуру, блики и реалистичные тени.</p>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это ссылка</div>
+        <a href="#" class="link-skeu">Перейти к разделу</a>
+      </div>
+
+      <div class="showcase-item">
+        <div class="showcase-label">Это переключатель</div>
+        <div class="toggle-skeu-track active" onclick="this.classList.toggle('active')">
+          <div class="toggle-skeu-thumb"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>

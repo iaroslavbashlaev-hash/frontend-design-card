@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мобильный-first дизайн</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    :root {
+      --bg: #f0f0f0;
+      --card-bg: #ffffff;
+      --text: #333;
+      --text-secondary: #888;
+      --accent: #007aff;
+      --accent-hover: #0062cc;
+      --border: #e5e5e5;
+      --radius: 12px;
+      --nav-height: 56px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 428px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(var(--nav-height) + 16px);
+      position: relative;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1.2rem;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .profile {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    main {
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .card-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+
+    .desc-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .mobile-btn {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      padding: 0;
+      height: 50px;
+      width: 100%;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-btn:hover { background: var(--accent-hover); }
+
+    .mobile-btn:active {
+      transform: scale(0.98);
+    }
+
+    .mobile-btn-outline {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      padding: 0;
+      height: 50px;
+      width: 100%;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-btn-outline:active {
+      background: rgba(0, 122, 255, 0.08);
+      transform: scale(0.98);
+    }
+
+    .mobile-list {
+      list-style: none;
+    }
+
+    .mobile-list li {
+      font-size: 0.92rem;
+      padding: 0.85rem 0;
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .mobile-list li:last-child { border: none; }
+
+    .mobile-list li::after {
+      content: '›';
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    .mobile-input {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+      border: none;
+      padding: 0 1rem;
+      height: 44px;
+      width: 100%;
+      border-radius: 10px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .mobile-input::placeholder {
+      color: #b0b0b0;
+    }
+
+    .mobile-input:focus {
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+      background: #fff;
+    }
+
+    .inner-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .inner-card h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .inner-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .inner-card .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-top: 0.6rem;
+    }
+
+    .mobile-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mobile-link:active { opacity: 0.6; }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .toggle-label {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .mobile-toggle {
+      width: 51px;
+      height: 31px;
+      background: #e0e0e0;
+      border-radius: 15.5px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .mobile-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+
+    .mobile-toggle.active {
+      background: #34c759;
+    }
+
+    .mobile-toggle.active::after {
+      left: 22px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 428px;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 64px;
+      min-height: 44px;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--border);
+    }
+
+    .nav-item.active .nav-icon {
+      background: var(--accent);
+    }
+
+    .nav-label {
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--accent);
+    }
+
+    @media (min-width: 429px) {
+      body {
+        border-left: 0.5px solid var(--border);
+        border-right: 0.5px solid var(--border);
+        box-shadow: 0 0 40px rgba(0,0,0,0.08);
+      }
+    }
+  </style>
+</head>
+<body>
+  <style>.nav-side{position:fixed;top:0;bottom:0;width:64px;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:width .3s cubic-bezier(.4,0,.2,1),background .3s ease;background:rgba(128,128,128,.04)}.nav-side--left{left:0}.nav-side--right{right:0}.nav-side:hover{width:64px;background:rgba(128,128,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.nav-chevron{opacity:0;color:inherit;transition:opacity .25s ease;pointer-events:none}.nav-side:hover .nav-chevron{opacity:.4}.nav-back{position:absolute;bottom:1.5rem;opacity:0;color:inherit;text-decoration:none;font-size:.6rem;font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem;border-radius:4px;transition:opacity .25s ease,background .2s ease;white-space:nowrap}.nav-side:hover .nav-back{opacity:.6}.nav-back:hover{opacity:1!important;background:rgba(128,128,128,.12)}</style>
+  <div class="nav-side nav-side--left" id="navLeft"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <div class="nav-side nav-side--right" id="navRight"><svg class="nav-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg><a href="index.html" class="nav-back">Back</a></div>
+  <script>!function(){var p=['01-minimalism','02-skeuomorphism','03-flat-design','04-material-design','05-neumorphism','06-brutalism','07-anti-design','08-experimental-anti-design','09-retro','10-grunge','11-cyberpunk','12-unfinished-minimalism','13-bento-ui','14-newspaper','15-mobile-first','16-dark-mode','17-neuromorphic','18-glassmorphism','19-3d-design','20-neo-brutalism','21-immersive-3d-vr','22-y2k','23-scrollytelling','24-illustrative','25-typography-first','26-landing','27-dashboard','28-card-based','29-hybrid-layered','30-monochrome'],c=location.pathname.split('/').pop().replace('.html',''),i=p.indexOf(c);if(i>-1){var pv=p[(i-1+p.length)%p.length]+'.html',nx=p[(i+1)%p.length]+'.html';document.getElementById('navLeft').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=pv});document.getElementById('navRight').addEventListener('click',function(e){if(!e.target.classList.contains('nav-back'))location.href=nx})}}()</script>
+  <header>
+    <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">FanaTick-Studio</a>
+    <div class="profile">Профиль</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Hello World</h1>
+      <p>Мобильный-first дизайн</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Описание</div>
+      <p class="desc-text">Мобильный-first — это подход к дизайну, при котором интерфейс проектируется в первую очередь для смартфонов. Крупные кнопки с минимальным размером 44px, стековая вертикальная раскладка и нижняя навигация создают ощущение нативного приложения. Стиль доминирует в современных мобильных продуктах, от банковских приложений до социальных сетей.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это кнопка</div>
+      <button class="mobile-btn">Продолжить</button>
+      <button class="mobile-btn-outline">Отмена</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это список</div>
+      <ul class="mobile-list">
+        <li>Настройки</li>
+        <li>Уведомления</li>
+        <li>Конфиденциальность</li>
+        <li>О приложении</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это поле ввода</div>
+      <input type="text" class="mobile-input" placeholder="Поиск...">
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это карточка</div>
+      <div class="inner-card">
+        <h4>Обновление 3.2</h4>
+        <p>Улучшена производительность, исправлены ошибки и добавлена тёмная тема.</p>
+        <span class="badge">Новое</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это ссылка</div>
+      <a href="#" class="mobile-link">Открыть документацию</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Это переключатель</div>
+      <div class="toggle-row">
+        <span class="toggle-label">Тёмная тема</span>
+        <div class="mobile-toggle active" onclick="this.classList.toggle('active')"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <div class="nav-icon"></div>
+      <span class="nav-label">Главная</span>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon"></div>
+      <span class="nav-label">Поиск</span>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon"></div>
+      <span class="nav-label">Избранное</span>
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon"></div>
+      <span class="nav-label">Профиль</span>
+    </div>
+  </nav>
+</body>
+</html>
